@@ -1,5 +1,6 @@
 # Lets the app be installed with pip or pipx, as an alternative to the packaged apps:
-#     pipx install git+https://github.com/JGDenver/AsdfToFits
+#     pipx install https://github.com/JGDenver/AsdfToFits/archive/refs/heads/main.zip
+# Step-by-step instructions are in INSTALL-PIP.md.
 # The packaged apps are built separately, by build.py.
 
 [build-system]
