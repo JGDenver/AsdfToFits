@@ -63,7 +63,7 @@ uninstall: INSTALL-PIP.md](INSTALL-PIP.md)**
 In short, once pipx is set up:
 
 ```
-pipx install https://github.com/JGDenver/AsdfToFits/archive/refs/heads/main.zip
+pipx install https://github.com/JGDenver/AsdfToFits/archive/refs/tags/v0.2.1.zip
 asdf-to-fits
 ```
 
@@ -170,6 +170,8 @@ If you need these, keep the `.asdf` file and read it with
 - Conversion, coordinates and header have been checked on real Roman commissioning data:
   visit mosaics (coadds) in three filters and one single-detector calibrated image. Other
   product types have not been tried.
+- Unit tests cover file naming, the header, and both kinds of coordinates, and run on
+  every build.
 - Every build is checked automatically: it must convert the samples correctly, write the
   expected coordinates and header, refuse to overwrite, and open its window.
 - The window has been used by hand on an Apple Silicon Mac only. Drag and drop, the file
@@ -201,13 +203,25 @@ Needs Python 3.12.
 
 ```
 python3.12 -m venv .venv
-.venv/bin/pip install -r requirements.txt        # Windows: .venv\Scripts\pip
+.venv/bin/pip install --require-hashes -r requirements-lock.txt
 .venv/bin/python asdf_to_fits.py
 ```
 
-To build the app for the system you are on (PyInstaller cannot build for another system):
+On Windows the paths are `.venv\Scripts\pip` and `.venv\Scripts\python`.
+
+`requirements-lock.txt` pins every package, for every system, with a hash that pip checks
+on download. It is generated from the short list in `requirements.txt`; after changing
+that list, regenerate it with [uv](https://docs.astral.sh/uv/):
 
 ```
+uv pip compile requirements.txt --universal --generate-hashes --python-version 3.12 --no-header -o requirements-lock.txt
+```
+
+To run the unit tests, then build and check the app for the system you are on
+(PyInstaller cannot build for another system):
+
+```
+.venv/bin/python -m pytest
 .venv/bin/python build.py          # result in dist/
 .venv/bin/python smoke_test.py     # checks the build
 ```
@@ -221,7 +235,9 @@ On a Mac, `./build.sh` builds and then installs the app into `/Applications`.
 | `pyproject.toml` | Lets pip install the app |
 | `INSTALL-PIP.md` | Step-by-step pipx install and uninstall |
 | `build.sh` | macOS: build, install into `/Applications`, sign locally |
+| `tests/` | Unit tests for the conversion code |
 | `smoke_test.py` | Checks a finished build |
+| `requirements.txt`, `requirements-lock.txt` | Top-level packages, and the full hash-pinned list |
 | `make_notices.py` | Collects third-party licence texts into each build |
 | `make_icon.py` | Draws the icon |
 | `samples/` | Small synthetic test files, not telescope data |
@@ -263,9 +279,11 @@ major number is 0 the app is still in early development. Changes are listed in
 
 To make a release:
 
-1. Set `__version__` in `asdf_to_fits.py` and add a section to `CHANGELOG.md`.
+1. Set `__version__` in `asdf_to_fits.py`, change the version in the pipx addresses in
+   `INSTALL-PIP.md`, `README.md` and `pyproject.toml` to match, and add a section to
+   `CHANGELOG.md`.
 2. Commit, then tag that commit `v` plus the version and push the tag:
-   `git tag v0.2.0 && git push origin main v0.2.0`
+   `git tag v0.3.0 && git push origin main v0.3.0`
 3. GitHub builds and checks every app and publishes them on the Releases page. The
    build stops if the tag and `__version__` disagree.
 

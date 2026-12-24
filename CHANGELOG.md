@@ -2,6 +2,16 @@
 
 Versions follow [Semantic Versioning](https://semver.org). Dates are year-month-day.
 
+## 0.2.1 (2026-12-24)
+
+- Fixed: with Overwrite ticked, two outputs whose names differ only in letter case
+  (`M31.fits`, `m31.fits`) could silently replace one another on macOS and Windows.
+- Fixed: a line break at the end of a metadata value became a `?` in the FITS header.
+- Builds now install every package from a hash-pinned lock file, and the build steps are
+  pinned to exact versions.
+- Added unit tests, run on every build.
+- The pipx instructions now install a tagged release, not the development branch.
+
 ## 0.2.0 (2026-12-24)
 
 - FITS files now carry the sky coordinates (WCS), so converted images are plate solved:

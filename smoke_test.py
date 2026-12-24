@@ -116,6 +116,10 @@ def main() -> int:
         [sys.executable, str(HERE / "build.py"), "--print-version"],
         capture_output=True, text=True, check=True,
     ).stdout.strip()
+    for doc in ("INSTALL-PIP.md", "README.md"):
+        if f"archive/refs/tags/v{version}.zip" not in (HERE / doc).read_text(encoding="utf-8"):
+            print(f"FAIL {doc} does not give the pipx address for version {version}")
+            return 1
     if sys.platform == "darwin":
         import plistlib
 

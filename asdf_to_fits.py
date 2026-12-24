@@ -21,7 +21,7 @@ from pathlib import Path
 APP_NAME = "ASDF to FITS"
 # Semantic versioning (MAJOR.MINOR.PATCH). This line is the single place the version is
 # set: build.py reads it for the packaged apps, and a release is tagged v<version>.
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 IS_MAC = sys.platform == "darwin"
 
 # Shown as clickable links at the bottom of the window; they open in the default browser.
@@ -74,8 +74,9 @@ def _first(meta, *paths):
 
 def _as_text(value) -> str | None:
     """Header text limited to what FITS allows: printable ASCII, 68 characters."""
-    text = "".join(c if " " <= c <= "~" else "?" for c in str(value)).strip()
-    return text[:68] or None
+    text = " ".join(str(value).split())  # line breaks and tabs become single spaces
+    text = "".join(c if " " <= c <= "~" else "?" for c in text)
+    return text[:68].strip() or None
 
 
 def _as_date(value) -> str | None:
@@ -338,6 +339,22 @@ def output_path(src: Path, out_dir: Path | None, name: str | None = None) -> Pat
     return (out_dir or src.parent) / (name or default_name(src))
 
 
+def same_file(a: Path, b: Path) -> bool:
+    """Whether two output paths name the same file.
+
+    Comparing the names is not enough: macOS and Windows normally ignore letter case, so
+    "M31.fits" and "m31.fits" are one file there, and a link can give a file two names.
+    """
+    import os
+
+    if a == b:
+        return True
+    try:
+        return a.exists() and b.exists() and os.path.samefile(a, b)
+    except OSError:
+        return False
+
+
 def run_headless(argv: list[str]) -> int:
     args = [a for a in argv if a != "--overwrite"]
     if len(args) != 3:
@@ -387,17 +404,17 @@ def run_gui(smoke: bool = False) -> int:
         def run(self) -> None:
             done = skipped = failed = 0
             self.message.emit("Loading Roman libraries…")
-            written: set[Path] = set()
+            written: list[Path] = []
             for i, (src, dst) in enumerate(self.jobs):
                 if self.cancelled:
                     self.message.emit("Stopped.")
                     break
                 try:
-                    if dst in written:
+                    if any(same_file(dst, earlier) for earlier in written):
                         raise ValueError(f"another file in this batch is already saved as {dst}")
                     dst.parent.mkdir(parents=True, exist_ok=True)
                     shape, fallback, note = convert(src, dst, self.overwrite)
-                    written.add(dst)
+                    written.append(dst)
                     dims = " × ".join(str(n) for n in shape)
                     extra = f"  [{note}]" if note else ""
                     extra += "  [read with plain asdf]" if fallback else ""

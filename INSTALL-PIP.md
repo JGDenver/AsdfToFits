@@ -15,8 +15,11 @@ Jump to: [macOS](#macos) · [Windows](#windows) · [Windows on ARM](#windows-on-
 The install command is the same everywhere:
 
 ```
-pipx install https://github.com/JGDenver/AsdfToFits/archive/refs/heads/main.zip
+pipx install https://github.com/JGDenver/AsdfToFits/archive/refs/tags/v0.2.1.zip
 ```
+
+That address installs version 0.2.1. For another version, change the number in it; the
+versions are listed on the repository's Releases page.
 
 The first install downloads about 400 MB of scientific libraries and takes a few minutes.
 
@@ -37,7 +40,7 @@ The first install downloads about 400 MB of scientific libraries and takes a few
 3. Close Terminal and open it again.
 4. Install the app:
    ```
-   pipx install https://github.com/JGDenver/AsdfToFits/archive/refs/heads/main.zip
+   pipx install https://github.com/JGDenver/AsdfToFits/archive/refs/tags/v0.2.1.zip
    ```
 5. Start it:
    ```
@@ -64,7 +67,7 @@ are not sure which you have, open **Settings > System > About** and look at *Sys
 4. Close PowerShell and open it again.
 5. Install the app:
    ```
-   pipx install https://github.com/JGDenver/AsdfToFits/archive/refs/heads/main.zip
+   pipx install https://github.com/JGDenver/AsdfToFits/archive/refs/tags/v0.2.1.zip
    ```
 6. Start it:
    ```
@@ -110,7 +113,7 @@ emulation.
 6. **Close the terminal and open a new one.**
 7. **Install the app:**
    ```
-   pipx install https://github.com/JGDenver/AsdfToFits/archive/refs/heads/main.zip
+   pipx install https://github.com/JGDenver/AsdfToFits/archive/refs/tags/v0.2.1.zip
    ```
 8. **Start it:**
    ```
@@ -159,7 +162,7 @@ package manager, then continue from step 2.
    ```
 3. Install the app:
    ```
-   pipx install https://github.com/JGDenver/AsdfToFits/archive/refs/heads/main.zip
+   pipx install https://github.com/JGDenver/AsdfToFits/archive/refs/tags/v0.2.1.zip
    ```
 4. Start it:
    ```
@@ -176,10 +179,11 @@ Requirements on Linux:
 ## Installing from a downloaded copy
 
 If the install command cannot reach GitHub, download the source yourself: on the
-repository page choose **Code > Download ZIP**. Then give pipx the file:
+repository's **Releases** page, under the version you want, choose **Source code (zip)**.
+Then give pipx the file:
 
 ```
-pipx install AsdfToFits-main.zip
+pipx install AsdfToFits-0.2.1.zip
 ```
 
 Run this in the folder the zip was saved to, or give its full path.
@@ -194,10 +198,10 @@ asdf-to-fits --version
 
 ## Updating
 
-Install again with `--force` to get the newest version:
+Install again with `--force`, using the address of the version you want:
 
 ```
-pipx install --force https://github.com/JGDenver/AsdfToFits/archive/refs/heads/main.zip
+pipx install --force https://github.com/JGDenver/AsdfToFits/archive/refs/tags/v0.2.1.zip
 ```
 
 ## Uninstalling

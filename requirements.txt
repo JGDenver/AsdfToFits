@@ -1,7 +1,10 @@
-# What the app and its build need, on any system. pip brings in the rest.
-# requirements-macos-lock.txt is the full pip freeze of the macOS arm64 build environment.
+# What the app, its tests and its build need, on any system.
+# This is the short list people edit. requirements-lock.txt is generated from it and pins
+# every package, with hashes, for all systems; builds install from the lock file.
+# After changing this file, regenerate the lock (see "Running from source" in the README).
 roman-datamodels==1.2.0
 asdf==6.0.0
 astropy==8.0.3
 PySide6-Essentials==6.12.1
 pyinstaller==6.22.3
+pytest==9.2.0
