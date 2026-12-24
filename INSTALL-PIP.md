@@ -8,7 +8,8 @@ You need **Python 3.12 or later**. [pipx](https://pipx.pypa.io) installs Python 
 each in their own private environment, so this does not affect any other Python work on
 your computer, and it does not affect the packaged app if you have that too.
 
-Jump to: [macOS](#macos) · [Windows](#windows) · [Linux](#linux) ·
+Jump to: [macOS](#macos) · [Windows](#windows) · [Windows on ARM](#windows-on-arm) ·
+[Linux](#linux) ·
 [Update](#updating) · [Uninstall](#uninstalling) · [Problems](#problems)
 
 The install command is the same everywhere:
@@ -45,24 +46,16 @@ The first install downloads about 400 MB of scientific libraries and takes a few
 
 ## Windows
 
-1. Install the **64-bit (x64)** version of Python, in either of these ways:
+These steps are for PCs with Intel or AMD processors. For ARM PCs, including Windows
+virtual machines on Apple Silicon Macs, use [Windows on ARM](#windows-on-arm) below. If you
+are not sure which you have, open **Settings > System > About** and look at *System type*.
+
+1. Install Python, in either of these ways:
    - From [python.org](https://www.python.org/downloads/windows/): choose the
      **Windows installer (64-bit)** and tick **Add python.exe to PATH** on the first screen.
-   - With winget, in PowerShell or Command Prompt:
-     ```
-     winget install Python.Python.3.14 --architecture x64
-     ```
-
-   On an ARM PC (including Windows virtual machines on Apple Silicon Macs) you still need
-   the 64-bit version, not the ARM64 one: two of the libraries are not yet available for
-   ARM64 Python on Windows. winget installs ARM64 on these PCs unless you add
-   `--architecture x64` as shown. To check what you have:
-   ```
-   py -c "import sysconfig; print(sysconfig.get_platform())"
-   ```
-   It should print `win-amd64`. If it prints `win-arm64`, uninstall the ARM64 Python in
-   **Settings > Apps > Installed apps** and install the 64-bit one.
-2. Open **PowerShell** (or Terminal) from the Start menu.
+   - With winget, in PowerShell or Command Prompt: `winget install Python.Python.3.14`
+2. Open **PowerShell** (or Terminal) from the Start menu. If it was already open, close it
+   and open a new one.
 3. Install pipx:
    ```
    py -m pip install --user pipx
@@ -74,6 +67,52 @@ The first install downloads about 400 MB of scientific libraries and takes a few
    pipx install https://github.com/JGDenver/AsdfToFits/archive/refs/heads/main.zip
    ```
 6. Start it:
+   ```
+   asdf-to-fits
+   ```
+   A console window stays open beside the app while it runs. That is normal for this
+   kind of install.
+
+## Windows on ARM
+
+On an ARM PC you must use the **64-bit (x64) version of Python, not the ARM64 version**.
+Two libraries the app needs (`pyarrow` and `pyerfa`) are not available for ARM64 Python on
+Windows, so the install fails with it. The x64 version runs through Windows' built-in
+emulation.
+
+1. **Remove any ARM64 Python.** Open **Settings > Apps > Installed apps** and search for
+   `Python`. Uninstall any entry marked **(ARM64)**. Leave *Python Launcher* alone.
+2. **Install x64 Python**, in either of these ways:
+   - With winget, in PowerShell or Command Prompt. The `--architecture x64` part matters:
+     without it winget installs the ARM64 version on an ARM PC.
+     ```
+     winget install Python.Python.3.14 --architecture x64
+     ```
+   - From [python.org](https://www.python.org/downloads/windows/): choose the
+     **Windows installer (64-bit)**, not *Windows installer (ARM64)*, and tick
+     **Add python.exe to PATH**.
+
+   Either way, the setup window's title should say **(64-bit)**.
+3. **Close the terminal and open a new one.**
+4. **Check that the right Python is in use:**
+   ```
+   py -c "import sysconfig; print(sysconfig.get_platform())"
+   ```
+   It must print `win-amd64`. If it prints `win-arm64`, an ARM64 Python is still
+   installed: go back to step 1. (`py -0p` lists every Python on the PC.)
+5. **Install pipx:**
+   ```
+   py -m pip install --user --force-reinstall pipx
+   py -m pipx ensurepath
+   ```
+   `--force-reinstall` makes sure pipx uses this Python if it was installed earlier with
+   another one.
+6. **Close the terminal and open a new one.**
+7. **Install the app:**
+   ```
+   pipx install https://github.com/JGDenver/AsdfToFits/archive/refs/heads/main.zip
+   ```
+8. **Start it:**
    ```
    asdf-to-fits
    ```
@@ -162,12 +201,10 @@ To remove pipx itself afterwards:
 - **`asdf-to-fits: command not found`** (or "not recognized" on Windows). The terminal was
   opened before `pipx ensurepath` ran. Close it and open a new one.
 - **`pipx` is not recognized on Windows.** Installing Python does not install pipx; do
-  step 3 for Windows first. If it is still not found after reopening the window, use
+  the "Install pipx" step for Windows first. If it is still not found after reopening the window, use
   `py -m pipx` in place of `pipx`, for example `py -m pipx install …`.
-- **The install fails on Windows with errors about `pyarrow` or `pyerfa`.** Python is the
-  ARM64 version. Uninstall it and install the 64-bit one (see step 1 for Windows). If it
-  came from winget: `winget uninstall Python.Python.3.14`, then
-  `winget install Python.Python.3.14 --architecture x64`.
+- **The install fails on Windows with errors about `pyarrow` or `pyerfa`.** The PC is an
+  ARM one and Python is the ARM64 version. Follow [Windows on ARM](#windows-on-arm).
 - **The install fails saying no matching version of `roman-datamodels` or
   `PySide6-Essentials` was found.** Python is older than 3.12, or on Linux ARM the system
   is older than the versions listed above.
