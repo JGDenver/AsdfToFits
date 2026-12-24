@@ -70,18 +70,10 @@ attrs==26.1.0 \
     --hash=sha256:c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309 \
     --hash=sha256:d03ceb89cb322a8fd706d4fb91940737b6642aa36998fe130a9bc96c985eff32
     # via asdf
-colorama==0.4.6 ; sys_platform == 'win32' \
-    --hash=sha256:08695f5cb7ed6e0531a20572697297273c47b8cae5a63ffc6d6ed5c201be6e44 \
-    --hash=sha256:4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6
-    # via pytest
 gwcs==1.0.4 \
     --hash=sha256:48a3fb035a53eb0a33cd99be0fc0aeda89fe81606c57e30c6e6bb4ede74cf4a4 \
     --hash=sha256:a02276428f7e567b069a400671645a73809ad033ea5edf889411a28284443c79
     # via roman-datamodels
-iniconfig==2.3.1 \
-    --hash=sha256:67f4b9c50da0dedf52af349e7749a80a9057a5031199791b906c3bb3ae878960 \
-    --hash=sha256:9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7
-    # via pytest
 jmespath==1.1.0 \
     --hash=sha256:472c87d80f36026ae83c6ddd0f1d05d4e510134ed462851fd5f754c8c3cbb88d \
     --hash=sha256:a5663118de4908c91729bea0acadca56526eb2698e83de10cd116ae0f4e97c64
@@ -233,15 +225,10 @@ packaging==26.4 \
     #   astropy
     #   pyinstaller
     #   pyinstaller-hooks-contrib
-    #   pytest
 pefile==2024.8.26 ; sys_platform == 'win32' \
     --hash=sha256:3ff6c5d8b43e8c37bb6e6dd5085658d658a7a0bdcd20b6a07b1fcfc1c4e9d632 \
     --hash=sha256:76f8b485dcd3b1bb8166f1128d395fa3d87af26360c2358fb75b80019b957c6f
     # via pyinstaller
-pluggy==1.7.0 \
-    --hash=sha256:7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec \
-    --hash=sha256:d1eaa46ebb595891b860ab086b4d09c8588af65ebd4361b8e8f4bb8920b90ba8
-    # via pytest
 pyarrow==27.0.0 \
     --hash=sha256:01b5658433949da84b33d2ad0ef5daf9e03dc010b6daec7065d779fc299e38da \
     --hash=sha256:0454ecb883d0d86d8c3292c59c10d1db19d6e360851a8fcfb41d96f16a2dbbea \
@@ -307,10 +294,6 @@ pyerfa==2.0.1.5 \
     --hash=sha256:be1aeb70390dd03a34faf96749d5cabc58437410b4aab7213c512323932427df \
     --hash=sha256:d30b9b0df588ed5467e529d851ea324a67239096dd44703125072fd11b351ea2
     # via astropy
-pygments==2.21.1 \
-    --hash=sha256:25abec17e464ad42ce80606a0f2f9d9097c59868e168ec41f28620c1d74f15e6 \
-    --hash=sha256:53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d
-    # via pytest
 pyinstaller==6.22.3 \
     --hash=sha256:020d4fe0627f5c73dfbcfad1a6578ef354d5fe4bdccd9d8e5a615528f5a45d2b \
     --hash=sha256:052f4a1cd4f81092ccb7a18fe8ebc9ecf832a5917317e39fb3775af4e959b253 \
@@ -335,10 +318,6 @@ pyside6-essentials==6.12.1 \
     --hash=sha256:5a7896a4778b44305181a25770edd324d6177ca89a984ec8d2327285b8e2cbcd \
     --hash=sha256:a00502f8690532b30eb5a40fc2b9268cb43448c668030812f29b542c09f5cec2 \
     --hash=sha256:b5b31abbf2d5c64e8b756d81b198744ef62b0a3c47f0e33ca87523fdd369a9ea
-    # via -r requirements.txt
-pytest==9.2.0 \
-    --hash=sha256:07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588 \
-    --hash=sha256:97c4f3b1f3c7414aa36465e09b8220f1d03627993bd51b1282e193753c80557b
     # via -r requirements.txt
 pywin32-ctypes==0.2.3 ; sys_platform == 'win32' \
     --hash=sha256:8a1513379d709975552d202d942d9837758905c8d01eb82b8bcc30918929e7b8 \

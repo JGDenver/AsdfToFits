@@ -1,4 +1,4 @@
-# What the app, its tests and its build need, on any system.
+# What the app and its build need, on any system. (The tests need nothing extra.)
 # This is the short list people edit. requirements-lock.txt is generated from it and pins
 # every package, with hashes, for all systems; builds install from the lock file.
 # After changing this file, regenerate the lock (see "Running from source" in the README).
@@ -7,4 +7,3 @@ asdf==6.0.0
 astropy==8.0.3
 PySide6-Essentials==6.12.1
 pyinstaller==6.22.3
-pytest==9.2.0

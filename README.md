@@ -221,7 +221,7 @@ To run the unit tests, then build and check the app for the system you are on
 (PyInstaller cannot build for another system):
 
 ```
-.venv/bin/python -m pytest
+.venv/bin/python -m unittest discover -s tests
 .venv/bin/python build.py          # result in dist/
 .venv/bin/python smoke_test.py     # checks the build
 ```
