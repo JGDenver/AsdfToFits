@@ -10,6 +10,7 @@ Result:
 """
 
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -32,13 +33,22 @@ COLLECT = [
 ]
 
 
+NOTICES = ["LICENSE", "THIRD_PARTY_LICENSES.txt"]
+
+
 def main() -> int:
+    # Licence texts for everything that gets packaged, from this system's packages.
+    made = subprocess.run([sys.executable, "make_notices.py"], cwd=HERE).returncode
+    if made != 0:
+        return made
     args = [
         sys.executable, "-m", "PyInstaller",
         "--noconfirm", "--clean", "--windowed",
         "--name", APP_NAME,
         "--add-data", f"icon.png{os.pathsep}.",  # window icon on Windows and Linux
     ]
+    for notice in NOTICES:  # inside the app, where its Licences link finds them
+        args += ["--add-data", f"{notice}{os.pathsep}."]
     if sys.platform == "darwin":
         args += ["--icon", "icon.icns", "--osx-bundle-identifier", "com.local.asdftofits"]
     elif sys.platform == "win32":
@@ -46,7 +56,12 @@ def main() -> int:
     for package in COLLECT:
         args += ["--collect-all", package]
     args.append("asdf_to_fits.py")
-    return subprocess.run(args, cwd=HERE).returncode
+    built = subprocess.run(args, cwd=HERE).returncode
+    if built == 0 and sys.platform != "darwin":
+        # Also at the top of the app folder, where someone unpacking it will see them.
+        for notice in NOTICES:
+            shutil.copy2(HERE / notice, HERE / "dist" / APP_NAME / notice)
+    return built
 
 
 if __name__ == "__main__":

@@ -7,3 +7,4 @@ __pycache__/
 *.pyc
 icon.iconset/
 .DS_Store
+THIRD_PARTY_LICENSES.txt

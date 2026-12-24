@@ -59,6 +59,21 @@ def main() -> int:
             return 1
         print("ok   existing output is not overwritten")
 
+    if sys.platform == "darwin":
+        bundled = exe.parent.parent / "Resources"
+    else:
+        bundled = exe.parent / "_internal"
+    for notice in ("LICENSE", "THIRD_PARTY_LICENSES.txt"):
+        if not (bundled / notice).is_file():
+            print(f"FAIL {notice} is missing from the build")
+            return 1
+    text = (bundled / "THIRD_PARTY_LICENSES.txt").read_text(encoding="utf-8")
+    for needed in ("GNU LESSER GENERAL PUBLIC LICENSE", "astropy", "roman_datamodels", "numpy"):
+        if needed not in text:
+            print(f"FAIL the licence file in the build does not mention {needed}")
+            return 1
+    print("ok   licence texts are in the build")
+
     env = dict(os.environ, QT_QPA_PLATFORM="offscreen")
     gui = subprocess.run([str(exe), "--smoke-gui"], env=env, timeout=300)
     if gui.returncode != 0:

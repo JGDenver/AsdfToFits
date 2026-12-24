@@ -1,6 +1,6 @@
 name: Build
 
-# Builds and checks the app on macOS, Windows and Linux.
+# Builds and checks the app on macOS (Apple Silicon and Intel), Windows and Linux.
 # Runs when code changes are pushed. To get downloadable builds, run it by hand
 # (Actions tab > Build > Run workflow): only manual runs upload the apps.
 on:
@@ -11,6 +11,8 @@ on:
       - "requirements.txt"
       - "icon.*"
       - "samples/**"
+      - "LICENSE"
+      - "licenses/**"
       - ".github/workflows/build.yml"
   workflow_dispatch:
 
@@ -22,6 +24,8 @@ jobs:
         include:
           - os: macos-latest
             label: macOS-arm64
+          - os: macos-15-intel
+            label: macOS-Intel
           - os: windows-latest
             label: Windows-x64
           - os: ubuntu-22.04

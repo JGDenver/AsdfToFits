@@ -126,7 +126,7 @@ def run_headless(argv: list[str]) -> int:
 
 
 def run_gui(smoke: bool = False) -> int:
-    from PySide6.QtCore import QObject, QSettings, Qt, QThread, QTimer, Signal
+    from PySide6.QtCore import QObject, QSettings, Qt, QThread, QTimer, QUrl, Signal
     from PySide6.QtGui import QIcon
     from PySide6.QtWidgets import (
         QApplication,
@@ -291,10 +291,15 @@ def run_gui(smoke: bool = False) -> int:
             self.log.setReadOnly(True)
             layout.addWidget(self.log, 2)
 
-            links = QLabel(
-                "Get Roman data:  "
-                + "  ·  ".join(f'<a href="{url}">{title}</a>' for title, url in LINKS)
+            text = "Get Roman data:  " + "  ·  ".join(
+                f'<a href="{url}">{title}</a>' for title, url in LINKS
             )
+            # Packaged builds carry the licences of the software they include.
+            notices = Path(__file__).resolve().parent / "THIRD_PARTY_LICENSES.txt"
+            if notices.exists():
+                href = QUrl.fromLocalFile(str(notices)).toString()
+                text += f'  ·  <a href="{href}">Licences</a>'
+            links = QLabel(text)
             links.setTextFormat(Qt.TextFormat.RichText)
             links.setOpenExternalLinks(True)
             for title, url in LINKS:
