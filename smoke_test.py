@@ -33,7 +33,7 @@ def main() -> int:
         print(f"no build found at {exe}")
         return 1
 
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         for name, shape in SAMPLES.items():
             src = HERE / "samples" / f"{name}.asdf"
             dst = Path(tmp) / f"{name}.fits"
@@ -43,7 +43,7 @@ def main() -> int:
                 return 1
             with asdf.open(src) as af:
                 expected = np.asarray(af.tree["roman"]["data"])
-            got = fits.getdata(dst)
+            got = fits.getdata(dst, memmap=False)  # no memory map: Windows cannot delete a mapped file
             if got.shape != shape or not np.array_equal(got, expected):
                 print(f"FAIL {name}: FITS data does not match the source array")
                 return 1
