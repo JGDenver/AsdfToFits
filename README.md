@@ -107,14 +107,6 @@ If you need any of these, keep the `.asdf` file and read it with
   file needs roughly its own size in free memory.
 - **The output is a cube, not an image.** Ramp and other multi-dimensional products are
   written with all their dimensions. Some viewers show only the first plane.
-- **Files on cloud-synced or network folders** (iCloud, OneDrive and similar) can be slow
-  or fail if the file is not fully downloaded to the computer.
-
-### macOS only
-
-- **Add Files freezes the app.** The macOS file browser can hang when Finder or iCloud is
-  stuck. Untick *Use the macOS file browser* to use the app's built-in chooser instead.
-  The choice is remembered.
 
 ### How far this has been tested
 
@@ -162,9 +154,7 @@ To build the app for the system you are on (PyInstaller cannot build for another
 .venv/bin/python smoke_test.py     # checks the build
 ```
 
-On a Mac, `./build.sh` builds and then installs the app into `/Applications`. Keep the
-project out of iCloud-synced folders (Desktop, Documents) when building: iCloud adds file
-attributes that break the build.
+On a Mac, `./build.sh` builds and then installs the app into `/Applications`.
 
 | File | Purpose |
 |---|---|

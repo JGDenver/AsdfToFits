@@ -126,7 +126,7 @@ def run_headless(argv: list[str]) -> int:
 
 
 def run_gui(smoke: bool = False) -> int:
-    from PySide6.QtCore import QObject, QSettings, Qt, QThread, QTimer, QUrl, Signal
+    from PySide6.QtCore import QObject, Qt, QThread, QTimer, QUrl, Signal
     from PySide6.QtGui import QIcon
     from PySide6.QtWidgets import (
         QApplication,
@@ -263,20 +263,6 @@ def run_gui(smoke: bool = False) -> int:
             self.overwrite_box = QCheckBox("Overwrite existing .fits files")
             layout.addWidget(self.overwrite_box)
 
-            # The macOS file browser runs in a separate system service, which froze the app
-            # once when Finder and iCloud were stuck. Unticking this uses the app's own
-            # built-in chooser instead. The choice is remembered between launches.
-            # Windows and Linux always use the system file browser, so the box is hidden there.
-            self.settings = QSettings("local", "AsdfToFits")
-            self.native_box = QCheckBox("Use the macOS file browser (untick if Add Files freezes)")
-            self.native_box.setChecked(self.settings.value("native_dialogs", True, type=bool))
-            self.native_box.toggled.connect(
-                lambda on: (self.settings.setValue("native_dialogs", on), self.settings.sync())
-            )
-            layout.addWidget(self.native_box)
-            if not IS_MAC:
-                self.native_box.hide()
-
             row = QHBoxLayout()
             self.progress = QProgressBar()
             self.progress.setValue(0)
@@ -334,18 +320,12 @@ def run_gui(smoke: bool = False) -> int:
                     )
             self.refresh()
 
-        def dialog_options(self):
-            if not IS_MAC or self.native_box.isChecked():
-                return QFileDialog.Option(0)
-            return QFileDialog.Option.DontUseNativeDialog
-
         def pick_files(self) -> None:
             names, _ = QFileDialog.getOpenFileNames(
                 self,
                 "Choose ASDF files",
                 self.last_dir,
                 "ASDF files (*.asdf);;All files (*)",
-                options=self.dialog_options(),
             )
             if names:
                 self.last_dir = str(Path(names[0]).parent)
@@ -356,7 +336,7 @@ def run_gui(smoke: bool = False) -> int:
                 self,
                 "Choose a folder to search for ASDF files",
                 self.last_dir,
-                QFileDialog.Option.ShowDirsOnly | self.dialog_options(),
+                QFileDialog.Option.ShowDirsOnly,
             )
             if name:
                 self.last_dir = name
@@ -379,7 +359,7 @@ def run_gui(smoke: bool = False) -> int:
                 self,
                 "Choose output folder",
                 self.last_dir,
-                QFileDialog.Option.ShowDirsOnly | self.dialog_options(),
+                QFileDialog.Option.ShowDirsOnly,
             )
             if name:
                 self.out_edit.setText(name)
@@ -394,7 +374,6 @@ def run_gui(smoke: bool = False) -> int:
                 self.out_btn,
                 self.out_reset_btn,
                 self.overwrite_box,
-                self.native_box,
             ):
                 w.setEnabled(not busy)
             self.list.setAcceptDrops(not busy)
