@@ -1,0 +1,189 @@
+# ASDF to FITS
+
+A small desktop app that converts Nancy Grace Roman Space Telescope `.asdf` files to
+`.fits`, for macOS, Windows and Linux.
+
+It writes the science image of each file into a FITS file that tools such as DS9, SAOImage,
+Siril or astropy can open. **It copies the science array only**: no metadata, no
+coordinates (WCS), and no error or data-quality arrays. See
+[What is not converted](#what-is-not-converted) before relying on the output.
+
+## Features
+
+- **Add files three ways:** the Add Files button, the Add Folder button (searches the folder
+  and all its subfolders for `.asdf` files), or drag files and folders onto the window.
+- **Batch conversion:** convert any number of files in one go, with a progress bar, a log
+  line per file, and a Stop button.
+- **Choose where results go:** by default each `.fits` file is saved beside its `.asdf`
+  file with the same name. *Save to* sends everything to one folder instead.
+- **Rename outputs:** double-click a name in the *Save as* column. `.fits` is added if you
+  leave it off.
+- **Safe by default:** an existing `.fits` file is skipped, not replaced, unless you tick
+  *Overwrite existing .fits files*.
+- **Handles more than one kind of Roman file:** files are opened with `roman_datamodels`.
+  If that fails (for example with some simulated products), the app reads the file with the
+  plain `asdf` library instead and marks the log line `[read with plain asdf]`.
+- **Nothing to install:** Python and every library are inside the app.
+- **Works offline:** conversion never uses the network. The links at the bottom of the
+  window (MAST Roman search, Roman commissioning datasets) open in your browser.
+- **Command-line mode** for scripts: see [Command line](#command-line).
+
+## Getting the app
+
+There are no published releases yet. Until there are, either:
+
+- **Download a build from GitHub Actions** (needs access to this repository): open the
+  *Actions* tab, choose *Build*, press *Run workflow*, and when it finishes download the
+  file for your system. Downloads are kept for five days.
+- **Run or build it from source:** see [Running from source](#running-from-source).
+
+| System | Download | How to start it |
+|---|---|---|
+| Mac with Apple Silicon | `ASDF-to-FITS-macOS-arm64` | Unzip, move *ASDF to FITS* to Applications, open it |
+| Mac with Intel | `ASDF-to-FITS-macOS-Intel` | Same |
+| Windows, 64-bit | `ASDF-to-FITS-Windows-x64` | Unzip, open the *ASDF to FITS* folder, run `ASDF to FITS.exe` |
+| Linux, 64-bit | `ASDF-to-FITS-Linux-x64` | Unpack, run `ASDF to FITS` inside the *ASDF to FITS* folder |
+
+On Windows and Linux, keep the `_internal` folder next to the program. The program does
+not run without it.
+
+## Using it
+
+1. Add `.asdf` files (button, folder or drag and drop).
+2. Optionally rename outputs or choose a *Save to* folder.
+3. Press **Convert**. The log shows one line per file:
+   - `✓` converted, with the image dimensions
+   - `–` skipped, because the output already exists
+   - `✗` failed, with the reason
+
+## What is not converted
+
+The FITS file contains one thing: the science array (`data`) in the primary HDU, with only
+the minimal header FITS requires.
+
+Left behind in the ASDF file:
+
+- **Coordinates (WCS).** Roman stores them as a GWCS object, which has no simple FITS
+  equivalent. The FITS image has pixel positions only, so it cannot be aligned to the sky
+  or plate-matched without the original file.
+- **Metadata.** Exposure time, filter, detector, observation date, units and everything
+  else in the Roman metadata are not written to the FITS header.
+- **Error and data-quality arrays** (`err`, `dq` and similar).
+
+If you need any of these, keep the `.asdf` file and read it with
+[`roman_datamodels`](https://github.com/spacetelescope/roman_datamodels).
+
+## Problems you might run into
+
+### Opening the app
+
+- **macOS says the app cannot be opened, or is from an unidentified developer.** The builds
+  are not signed with an Apple developer certificate. Right-click the app and choose
+  *Open*; if macOS still refuses, allow it under *System Settings > Privacy & Security*.
+- **Windows shows "Windows protected your PC".** Same cause. Choose *More info*, then
+  *Run anyway*. Some antivirus programs also flag apps packaged this way.
+- **Linux: nothing happens, or an error mentions the `xcb` platform plugin.** Qt needs a
+  few system libraries. On Debian or Ubuntu: `sudo apt install libxcb-cursor0`. The Linux
+  build is made on Ubuntu 22.04 and will not start on much older distributions.
+- **Wrong Mac build.** The Intel build runs on Apple Silicon only through Rosetta, and the
+  Apple Silicon build does not run on Intel Macs at all.
+- **The app is large** (about 300 MB) because it carries Python and the scientific
+  libraries.
+
+### Converting
+
+- **The first file takes several seconds.** The Roman libraries load when the first
+  conversion starts, not when the window opens. Later files are faster.
+- **A file is skipped.** A `.fits` file with that name already exists. Tick *Overwrite
+  existing .fits files*, rename the output, or choose another *Save to* folder.
+- **"another file in this batch is already saved as…"** Two inputs would produce the same
+  output file, usually files with the same name from different folders sent to one
+  *Save to* folder. Rename one of them in the *Save as* column.
+- **A file fails with both readers.** The log shows why `roman_datamodels` and plain `asdf`
+  each failed. Usual causes: the file is not a Roman product, it has no `data` array (some
+  catalogue and reference products do not), it is truncated or still downloading, or it
+  was written with a newer Roman schema than the libraries in this build understand.
+- **Very large files.** Each array is loaded fully into memory before it is written, so a
+  file needs roughly its own size in free memory.
+- **The output is a cube, not an image.** Ramp and other multi-dimensional products are
+  written with all their dimensions. Some viewers show only the first plane.
+- **Files on cloud-synced or network folders** (iCloud, OneDrive and similar) can be slow
+  or fail if the file is not fully downloaded to the computer.
+
+### macOS only
+
+- **Add Files freezes the app.** The macOS file browser can hang when Finder or iCloud is
+  stuck. Untick *Use the macOS file browser* to use the app's built-in chooser instead.
+  The choice is remembered.
+
+### How far this has been tested
+
+- Conversion has been checked with small generated sample files (in `samples/`), not yet
+  with real Roman observations.
+- Every build is checked automatically: it must convert the samples correctly, refuse to
+  overwrite, and open its window.
+- The window has been used by hand on an Apple Silicon Mac only. Drag and drop, the file
+  browser and the links have not yet been tried by hand on Windows, Linux or Intel Macs.
+
+Please report problems in the repository's Issues, with the log line for the file.
+
+## Command line
+
+The same conversion without the window:
+
+```
+asdf_to_fits.py --convert input.asdf output.fits [--overwrite]
+```
+
+With a packaged app, use the program inside it, for example on macOS:
+
+```
+"/Applications/ASDF to FITS.app/Contents/MacOS/ASDF to FITS" --convert input.asdf output.fits
+```
+
+It exits with 0 on success and 1 on failure, including when the output already exists and
+`--overwrite` was not given. The Windows program prints nothing to the console; check for
+the output file or the exit code.
+
+## Running from source
+
+Needs Python 3.12.
+
+```
+python3.12 -m venv .venv
+.venv/bin/pip install -r requirements.txt        # Windows: .venv\Scripts\pip
+.venv/bin/python asdf_to_fits.py
+```
+
+To build the app for the system you are on (PyInstaller cannot build for another system):
+
+```
+.venv/bin/python build.py          # result in dist/
+.venv/bin/python smoke_test.py     # checks the build
+```
+
+On a Mac, `./build.sh` builds and then installs the app into `/Applications`. Keep the
+project out of iCloud-synced folders (Desktop, Documents) when building: iCloud adds file
+attributes that break the build.
+
+| File | Purpose |
+|---|---|
+| `asdf_to_fits.py` | The whole app |
+| `build.py` | Builds the app on any system |
+| `build.sh` | macOS: build, install into `/Applications`, sign locally |
+| `smoke_test.py` | Checks a finished build |
+| `make_notices.py` | Collects third-party licence texts into each build |
+| `make_icon.py` | Draws the icon |
+| `samples/` | Small synthetic test files, not telescope data |
+| `.github/workflows/build.yml` | Builds and checks all four versions on GitHub |
+
+## Licence
+
+BSD 3-Clause; see [LICENSE](LICENSE).
+
+The packaged apps include Python, Qt and scientific libraries under their own licences,
+summarised in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Each app carries the full
+texts, opened from the **Licences** link at the bottom of its window.
+
+This project is not affiliated with or endorsed by NASA or the Space Telescope Science
+Institute.
