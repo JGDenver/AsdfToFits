@@ -161,8 +161,8 @@ To remove pipx itself afterwards:
 - **`asdf-to-fits: command not found`** (or "not recognized" on Windows). The terminal was
   opened before `pipx ensurepath` ran. Close it and open a new one.
 - **`pipx` is not recognized on Windows.** Installing Python does not install pipx; do
-  step 3 for Windows first. If it is still not found after reopening the window, Use `py -m pipx` in place of `pipx`, for
-  example `py -m pipx install …`.
+  step 3 for Windows first. If it is still not found after reopening the window, use
+  `py -m pipx` in place of `pipx`, for example `py -m pipx install …`.
 - **The install fails on Windows with errors about `pyarrow` or `pyerfa`.** Python is the
   ARM64 version. Uninstall it and install the 64-bit one (see step 1 for Windows). If it
   came from winget: `winget uninstall Python.Python.3.14`, then
