@@ -45,12 +45,22 @@ The first install downloads about 400 MB of scientific libraries and takes a few
 
 ## Windows
 
-1. Install Python from [python.org](https://www.python.org/downloads/windows/). Choose the
-   **Windows installer (64-bit)** and tick **Add python.exe to PATH** on the first screen.
+1. Install the **64-bit (x64)** version of Python, in either of these ways:
+   - From [python.org](https://www.python.org/downloads/windows/): choose the
+     **Windows installer (64-bit)** and tick **Add python.exe to PATH** on the first screen.
+   - With winget, in PowerShell or Command Prompt:
+     ```
+     winget install Python.Python.3.14 --architecture x64
+     ```
 
-   On an ARM PC (including Windows virtual machines on Apple Silicon Macs), still choose
-   the **64-bit** installer, not the ARM64 one. Two of the libraries are not yet available
-   for ARM64 Python on Windows.
+   On an ARM PC (including Windows virtual machines on Apple Silicon Macs) you still need
+   the 64-bit version, not the ARM64 one: two of the libraries are not yet available for
+   ARM64 Python on Windows. winget installs ARM64 on these PCs unless you add
+   `--architecture x64` as shown. To check what you have:
+   ```
+   py -c "import platform; print(platform.machine())"
+   ```
+   It should print `AMD64`.
 2. Open **PowerShell** (or Terminal) from the Start menu.
 3. Install pipx:
    ```
@@ -150,11 +160,13 @@ To remove pipx itself afterwards:
 
 - **`asdf-to-fits: command not found`** (or "not recognized" on Windows). The terminal was
   opened before `pipx ensurepath` ran. Close it and open a new one.
-- **`pipx: command not found` on Windows.** Use `py -m pipx` in place of `pipx`, for
+- **`pipx` is not recognized on Windows.** Installing Python does not install pipx; do
+  step 3 for Windows first. If it is still not found after reopening the window, Use `py -m pipx` in place of `pipx`, for
   example `py -m pipx install …`.
 - **The install fails on Windows with errors about `pyarrow` or `pyerfa`.** Python is the
-  ARM64 version. Uninstall it and install the 64-bit one (see step 1 for Windows).
-  `py -c "import platform; print(platform.machine())"` should print `AMD64`.
+  ARM64 version. Uninstall it and install the 64-bit one (see step 1 for Windows). If it
+  came from winget: `winget uninstall Python.Python.3.14`, then
+  `winget install Python.Python.3.14 --architecture x64`.
 - **The install fails saying no matching version of `roman-datamodels` or
   `PySide6-Essentials` was found.** Python is older than 3.12, or on Linux ARM the system
   is older than the versions listed above.
