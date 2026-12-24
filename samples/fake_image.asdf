@@ -1,0 +1,311 @@
+#ASDF 1.0.0
+#ASDF_STANDARD 1.6.0
+%YAML 1.1
+%TAG ! tag:stsci.edu:asdf/
+--- !core/asdf-1.1.0
+asdf_library: !core/software-1.0.0 {author: The ASDF Developers, homepage: 'http://github.com/asdf-format/asdf',
+  name: asdf, version: 6.0.0}
+history:
+  extensions:
+  - !core/extension_metadata-1.0.0
+    extension_class: asdf.extension._manifest.ManifestExtension
+    extension_uri: asdf://asdf-format.org/core/extensions/core-1.6.0
+    manifest_software: !core/software-1.0.0 {name: asdf_standard, version: 1.5.0}
+    software: !core/software-1.0.0 {name: asdf, version: 6.0.0}
+  - !core/extension_metadata-1.0.0
+    extension_class: asdf.extension._manifest.ManifestExtension
+    extension_uri: asdf://asdf-format.org/astronomy/gwcs/extensions/gwcs-1.4.0
+    manifest_software: !core/software-1.0.0 {name: asdf_wcs_schemas, version: 0.5.0}
+    software: !core/software-1.0.0 {name: gwcs, version: 1.0.4}
+  - !core/extension_metadata-1.0.0
+    extension_class: asdf.extension._manifest.ManifestExtension
+    extension_uri: asdf://asdf-format.org/astronomy/extensions/astronomy-1.2.0
+    manifest_software: !core/software-1.0.0 {name: asdf_standard, version: 1.5.0}
+    software: !core/software-1.0.0 {name: asdf-astropy, version: 0.12.0}
+  - !core/extension_metadata-1.0.0
+    extension_class: asdf.extension._manifest.ManifestExtension
+    extension_uri: asdf://astropy.org/astropy/extensions/units-1.3.0
+    software: !core/software-1.0.0 {name: asdf-astropy, version: 0.12.0}
+  - !core/extension_metadata-1.0.0
+    extension_class: asdf.extension._manifest.ManifestExtension
+    extension_uri: asdf://asdf-format.org/transform/extensions/transform-1.7.0
+    manifest_software: !core/software-1.0.0 {name: asdf_transform_schemas, version: 0.6.0}
+    software: !core/software-1.0.0 {name: asdf-astropy, version: 0.12.0}
+  - !core/extension_metadata-1.0.0
+    extension_class: asdf.extension._manifest.ManifestExtension
+    extension_uri: asdf://asdf-format.org/astronomy/coordinates/extensions/coordinates-1.3.0
+    manifest_software: !core/software-1.0.0 {name: asdf_coordinates_schemas, version: 0.5.1}
+    software: !core/software-1.0.0 {name: asdf-astropy, version: 0.12.0}
+  - !core/extension_metadata-1.0.0
+    extension_class: asdf.extension._manifest.ManifestExtension
+    extension_uri: asdf://stsci.edu/datamodels/roman/extensions/datamodels-2.2.0
+    manifest_software: !core/software-1.0.0 {name: rad, version: 1.2.1}
+    software: !core/software-1.0.0 {name: roman_datamodels, version: 1.2.0}
+roman: !<asdf://stsci.edu/datamodels/roman/tags/wfi_image-2.2.0>
+  meta:
+    calibration_software_name: RomanCAL
+    calibration_software_version: '?'
+    coordinates: {reference_frame: ICRS}
+    ephemeris: {ephemeris_reference_frame: '?', spatial_x: -999999.0, spatial_y: -999999.0,
+      spatial_z: -999999.0, time: -999999.0, type: '?', velocity_x: -999999.0, velocity_y: -999999.0,
+      velocity_z: -999999.0}
+    exposure:
+      data_problem: '?'
+      effective_exposure_time: -999999.0
+      end_time: !time/time-1.4.0 2020-01-01T00:00:00.000
+      engineering_quality: '?'
+      exposure_time: -999999.0
+      frame_time: -999999.0
+      hga_move: false
+      ma_table_id: '?'
+      ma_table_name: '?'
+      ma_table_number: -999999
+      nresultants: -999999
+      read_pattern: []
+      start_time: !time/time-1.4.0 2020-01-01T00:00:00.000
+      truncated: false
+      type: WFI_IMAGE
+    file_date: !time/time-1.4.0 {base_format: datetime, value: '2026-12-23T20:15:24.714'}
+    filename: fake_image.asdf
+    guide_star: {epoch: '?', guide_mode: '?', guide_star_id: '?', guide_window_id: '?',
+      window_xstart: -999999, window_xstop: -999999, window_ystart: -999999, window_ystop: -999999}
+    instrument: {detector: WFI01, name: WFI, optical_element: F062}
+    model_type: ImageModel
+    observation: {execution_plan: -999999, exposure: -999999, observation: -999999,
+      observation_id: '?', pass: -999999, program: -999999, segment: -999999, visit: -999999,
+      visit_file_activity: '?', visit_file_group: -999999, visit_file_sequence: -999999,
+      visit_id: '?', wfi_parallel: false}
+    origin: STSCI/SOC
+    photometry: {conversion_megajanskys: -999999.0, conversion_megajanskys_uncertainty: -999999.0,
+      pixel_area: -999999.0}
+    pointing: {dec_v1: -999999.0, pa_aperture: -999999.0, pa_v3: -999999.0, pointing_engineering_source: CALCULATED,
+      ra_v1: -999999.0, target_aperture: '?', target_dec: -999999.0, target_ra: -999999.0}
+    prd_version: '?'
+    product_type: '?'
+    program: {category: '?', investigator_name: '?', science_category: '?', subcategory: '?',
+      title: '?'}
+    rcs: {active: false, bank: '1', counts: -999999, electronics: A, led: '?'}
+    ref_file:
+      apcorr: '?'
+      area: '?'
+      bam: '?'
+      crds: {context: '?', version: '?'}
+      dark: '?'
+      darkdecaysignal: '?'
+      distortion: '?'
+      epsf: '?'
+      flat: '?'
+      gain: '?'
+      integralnonlinearity: '?'
+      inverselinearity: '?'
+      linearity: '?'
+      mask: '?'
+      photom: '?'
+      readnoise: '?'
+      refpix: '?'
+      saturation: '?'
+    sdf_software_version: '?'
+    telescope: ROMAN
+    velocity_aberration: {dec_reference: -999999.0, ra_reference: -999999.0, scale_factor: -999999.0}
+    visit:
+      dither:
+        executed_pattern: []
+        primary_name: '?'
+        subpixel_name: '?'
+      internal_target: false
+      nexposures: -999999
+      start_time: !time/time-1.4.0 2020-01-01T00:00:00.000
+      type: '?'
+      wfi_acm_z_defocus_size: -999999.0
+    wcs: !<tag:stsci.edu:gwcs/wcs-1.4.0>
+      name: ''
+      pixel_shape: null
+      steps:
+      - !<tag:stsci.edu:gwcs/step-1.3.0>
+        frame: !<tag:stsci.edu:gwcs/frame2d-1.2.0>
+          axes_names: [x, y]
+          axes_order: [0, 1]
+          axis_physical_types: ['custom:x', 'custom:y']
+          name: detector
+          unit: [!unit/unit-1.0.0 pixel, !unit/unit-1.0.0 pixel]
+        transform: !transform/compose-1.4.0
+          forward:
+          - !transform/compose-1.4.0
+            forward:
+            - !transform/compose-1.4.0
+              forward:
+              - !transform/concatenate-1.4.0
+                forward:
+                - !transform/shift-1.4.0
+                  inputs: [x]
+                  offset: -500.0
+                  outputs: [y]
+                - !transform/shift-1.4.0
+                  inputs: [x]
+                  offset: -500.0
+                  outputs: [y]
+                inputs: [x0, x1]
+                outputs: [y0, y1]
+              - !transform/concatenate-1.4.0
+                forward:
+                - !transform/scale-1.4.0
+                  factor: 2.777777777777778e-05
+                  inputs: [x]
+                  outputs: [y]
+                - !transform/scale-1.4.0
+                  factor: 2.777777777777778e-05
+                  inputs: [x]
+                  outputs: [y]
+                inputs: [x0, x1]
+                outputs: [y0, y1]
+              inputs: [x0, x1]
+              outputs: [y0, y1]
+            - !transform/gnomonic-1.4.0
+              direction: pix2sky
+              inputs: [x, y]
+              outputs: [phi, theta]
+            inputs: [x0, x1]
+            outputs: [phi, theta]
+          - !transform/rotate3d-1.5.0
+            direction: native2celestial
+            inputs: [phi_N, theta_N]
+            outputs: [alpha_C, delta_C]
+            phi: 29.999999999999996
+            psi: 180.0
+            theta: 45.0
+          inputs: [x0, x1]
+          outputs: [alpha_C, delta_C]
+      - !<tag:stsci.edu:gwcs/step-1.3.0>
+        frame: !<tag:stsci.edu:gwcs/celestial_frame-1.2.0>
+          axes_names: [lon, lat]
+          axes_order: [0, 1]
+          axis_physical_types: [pos.eq.ra, pos.eq.dec]
+          name: icrs
+          reference_frame: !<tag:astropy.org:astropy/coordinates/frames/icrs-1.3.0>
+            frame_attributes: {}
+          unit: [!unit/unit-1.0.0 deg, !unit/unit-1.0.0 deg]
+        transform: null
+    wcsinfo: {aperture_name: WFI01_FULL, dec_ref: -999999.0, ra_ref: -999999.0, roll_ref: -999999.0,
+      s_region: '?', v2_ref: -999999.0, v3_ref: -999999.0, v3yangle: -999999.0, vparity: -1}
+  data: !core/ndarray-1.1.0
+    source: 0
+    datatype: float32
+    byteorder: little
+    shape: [64, 64]
+  dq: !core/ndarray-1.1.0
+    source: 1
+    datatype: uint32
+    byteorder: little
+    shape: [64, 64]
+  dq2: !core/ndarray-1.1.0
+    source: 2
+    datatype: uint32
+    byteorder: little
+    shape: [64, 64]
+  err: !core/ndarray-1.1.0
+    source: 3
+    datatype: float16
+    byteorder: little
+    shape: [64, 64]
+  var_poisson: !core/ndarray-1.1.0
+    source: 4
+    datatype: float16
+    byteorder: little
+    shape: [64, 64]
+  chisq: !core/ndarray-1.1.0
+    source: 5
+    datatype: float16
+    byteorder: little
+    shape: [64, 64]
+  dumo: !core/ndarray-1.1.0
+    source: 6
+    datatype: float16
+    byteorder: little
+    shape: [64, 64]
+  amp33: !core/ndarray-1.1.0
+    source: 7
+    datatype: uint16
+    byteorder: little
+    shape: [64, 64, 1]
+  border_ref_pix_left: !core/ndarray-1.1.0
+    source: 8
+    datatype: float32
+    byteorder: little
+    shape: [64, 64, 1]
+  border_ref_pix_right: !core/ndarray-1.1.0
+    source: 9
+    datatype: float32
+    byteorder: little
+    shape: [64, 64, 1]
+  border_ref_pix_top: !core/ndarray-1.1.0
+    source: 10
+    datatype: float32
+    byteorder: little
+    shape: [64, 64, 1]
+  border_ref_pix_bottom: !core/ndarray-1.1.0
+    source: 11
+    datatype: float32
+    byteorder: little
+    shape: [64, 64, 1]
+  dq_border_ref_pix_left: !core/ndarray-1.1.0
+    source: 12
+    datatype: uint32
+    byteorder: little
+    shape: [64, 64]
+  dq_border_ref_pix_right: !core/ndarray-1.1.0
+    source: 13
+    datatype: uint32
+    byteorder: little
+    shape: [64, 64]
+  dq_border_ref_pix_top: !core/ndarray-1.1.0
+    source: 14
+    datatype: uint32
+    byteorder: little
+    shape: [64, 64]
+  dq_border_ref_pix_bottom: !core/ndarray-1.1.0
+    source: 15
+    datatype: uint32
+    byteorder: little
+    shape: [64, 64]
+...
+ÓBLK 0    lz4       @H      @H      @ ©ß¦TÖ.%+»øÛ$  @D @    ğÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ+€?   @  @@  €@   @  À@  à@   A  A   A  0A  @A  PA  `A  pA  €A  ˆA  A  ˜A   A  ¨A  °A  ¸A  ÀA  ÈA  ĞA  ØA  àA  èA  ğA  øA   B  B  B  B  B  B  B  B   B  $B  (B  ,B  0B  4B  8B  <B  @B  DB  HB  LB  PB  TB  XB  \B  `B  dB  hB  lB  pB  tB  xB  |B  €B  ‚B  „B  †B  ˆB  ŠB  ŒB  B  B  ’B  ”B  –B  ˜B  šB  œB  B   B  ¢B  ¤B  ¦B  ¨B  ªB  ¬B  ®B  °B  ²B  ´B  ¶B  ¸B  ºB  ¼B  ¾B  ÀB  ÂB  ÄB  ÆB  ÈB  ÊB  ÌB  ÎB  ĞB  ÒB  ÔB  ÖB  ØB  ÚB  ÜB  ŞB  àB  âB  äB  æB  èB  êB  ìB  îB  ğB  òB  ôB  öB  øB  úB  üB  şB   C  C  C  C  C  C  C  C  C  	C  
+C  C  C  C  C  C  C  C  C  C  C  C  C  C  C  C  C  C  C  C  C  C   C  !C  "C  #C  $C  %C  &C  'C  (C  )C  *C  +C  ,C  -C  .C  /C  0C  1C  2C  3C  4C  5C  6C  7C  8C  9C  :C  ;C  <C  =C  >C  ?C  @C  AC  BC  CC  DC  EC  FC  GC  HC  IC  JC  KC  LC  MC  NC  OC  PC  QC  RC  SC  TC  UC  VC  WC  XC  YC  ZC  [C  \C  ]C  ^C  _C  `C  aC  bC  cC  dC  eC  fC  gC  hC  iC  jC  kC  lC  mC  nC  oC  pC  qC  rC  sC  tC  uC  vC  wC  xC  yC  zC  {C  |C  }C  ~C  C  €C €€C  C €C  ‚C €‚C  ƒC €ƒC  „C €„C  …C €…C  †C €†C  ‡C €‡C  ˆC €ˆC  ‰C €‰C  ŠC €ŠC  ‹C €‹C  ŒC €ŒC  C €C  C €C  C €C  C €C  ‘C €‘C  ’C €’C  “C €“C  ”C €”C  •C €•C  –C €–C  —C €—C  ˜C €˜C  ™C €™C  šC €šC  ›C €›C  œC €œC  C €C  C €C  ŸC €ŸC   C € C  ¡C €¡C  ¢C €¢C  £C €£C  ¤C €¤C  ¥C €¥C  ¦C €¦C  §C €§C  ¨C €¨C  ©C €©C  ªC €ªC  «C €«C  ¬C €¬C  ­C €­C  ®C €®C  ¯C €¯C  °C €°C  ±C €±C  ²C €²C  ³C €³C  ´C €´C  µC €µC  ¶C €¶C  ·C €·C  ¸C €¸C  ¹C €¹C  ºC €ºC  »C €»C  ¼C €¼C  ½C €½C  ¾C €¾C  ¿C €¿C  ÀC €ÀC  ÁC €ÁC  ÂC €ÂC  ÃC €ÃC  ÄC €ÄC  ÅC €ÅC  ÆC €ÆC  ÇC €ÇC  ÈC €ÈC  ÉC €ÉC  ÊC €ÊC  ËC €ËC  ÌC €ÌC  ÍC €ÍC  ÎC €ÎC  ÏC €ÏC  ĞC €ĞC  ÑC €ÑC  ÒC €ÒC  ÓC €ÓC  ÔC €ÔC  ÕC €ÕC  ÖC €ÖC  ×C €×C  ØC €ØC  ÙC €ÙC  ÚC €ÚC  ÛC €ÛC  ÜC €ÜC  İC €İC  ŞC €ŞC  ßC €ßC  àC €àC  áC €áC  âC €âC  ãC €ãC  äC €äC  åC €åC  æC €æC  çC €çC  èC €èC  éC €éC  êC €êC  ëC €ëC  ìC €ìC  íC €íC  îC €îC  ïC €ïC  ğC €ğC  ñC €ñC  òC €òC  óC €óC  ôC €ôC  õC €õC  öC €öC  ÷C €÷C  øC €øC  ùC €ùC  úC €úC  ûC €ûC  üC €üC  ıC €ıC  şC €şC  ÿC €ÿC   D @ D € D À D  D @D €D ÀD  D @D €D ÀD  D @D €D ÀD  D @D €D ÀD  D @D €D ÀD  D @D €D ÀD  D @D €D ÀD  D @D €D ÀD  	D @	D €	D À	D  
+D @
+D €
+D À
+D  D @D €D ÀD  D @D €D ÀD  D @D €D ÀD  D @D €D ÀD  D @D €D ÀD  D @D €D ÀD  D @D €D ÀD  D @D €D ÀD  D @D €D ÀD  D @D €D ÀD  D @D €D ÀD  D @D €D ÀD  D @D €D ÀD  D @D €D ÀD  D @D €D ÀD  D @D €D ÀD  D @D €D ÀD  D @D €D ÀD  D @D €D ÀD  D @D €D ÀD  D @D €D ÀD   D @ D € D À D  !D @!D €!D À!D  "D @"D €"D À"D  #D @#D €#D À#D  $D @$D €$D À$D  %D @%D €%D À%D  &D @&D €&D À&D  'D @'D €'D À'D  (D @(D €(D À(D  )D @)D €)D À)D  *D @*D €*D À*D  +D @+D €+D À+D  ,D @,D €,D À,D  -D @-D €-D À-D  .D @.D €.D À.D  /D @/D €/D À/D  0D @0D €0D À0D  1D @1D €1D À1D  2D @2D €2D À2D  3D @3D €3D À3D  4D @4D €4D À4D  5D @5D €5D À5D  6D @6D €6D À6D  7D @7D €7D À7D  8D @8D €8D À8D  9D @9D €9D À9D  :D @:D €:D À:D  ;D @;D €;D À;D  <D @<D €<D À<D  =D @=D €=D À=D  >D @>D €>D À>D  ?D @?D €?D À?D  @D @@D €@D À@D  AD @AD €AD ÀAD  BD @BD €BD ÀBD  CD @CD €CD ÀCD  DD @DD €DD ÀDD  ED @ED €ED ÀED  FD @FD €FD ÀFD  GD @GD €GD ÀGD  HD @HD €HD ÀHD  ID @ID €ID ÀID  JD @JD €JD ÀJD  KD @KD €KD ÀKD  LD @LD €LD ÀLD  MD @MD €MD ÀMD  ND @ND €ND ÀND  OD @OD €OD ÀOD  PD @PD €PD ÀPD  QD @QD €QD ÀQD  RD @RD €RD ÀRD  SD @SD €SD ÀSD  TD @TD €TD ÀTD  UD @UD €UD ÀUD  VD @VD €VD ÀVD  WD @WD €WD ÀWD  XD @XD €XD ÀXD  YD @YD €YD ÀYD  ZD @ZD €ZD ÀZD  [D @[D €[D À[D  \D @\D €\D À\D  ]D @]D €]D À]D  ^D @^D €^D À^D  _D @_D €_D À_D  `D @`D €`D À`D  aD @aD €aD ÀaD  bD @bD €bD ÀbD  cD @cD €cD ÀcD  dD @dD €dD ÀdD  eD @eD €eD ÀeD  fD @fD €fD ÀfD  gD @gD €gD ÀgD  hD @hD €hD ÀhD  iD @iD €iD ÀiD  jD @jD €jD ÀjD  kD @kD €kD ÀkD  lD @lD €lD ÀlD  mD @mD €mD ÀmD  nD @nD €nD ÀnD  oD @oD €oD ÀoD  pD @pD €pD ÀpD  qD @qD €qD ÀqD  rD @rD €rD ÀrD  sD @sD €sD ÀsD  tD @tD €tD ÀtD  uD @uD €uD ÀuD  vD @vD €vD ÀvD  wD @wD €wD ÀwD  xD @xD €xD ÀxD  yD @yD €yD ÀyD  zD @zD €zD ÀzD  {D @{D €{D À{D  |D @|D €|D À|D  }D @}D €}D À}D  ~D @~D €~D À~D  D @D €D ÀD  €D  €D @€D `€D €€D  €D À€D à€D  D  D @D `D €D  D ÀD àD  ‚D  ‚D @‚D `‚D €‚D  ‚D À‚D à‚D  ƒD  ƒD @ƒD `ƒD €ƒD  ƒD ÀƒD àƒD  „D  „D @„D `„D €„D  „D À„D à„D  …D  …D @…D `…D €…D  …D À…D à…D  †D  †D @†D `†D €†D  †D À†D à†D  ‡D  ‡D @‡D `‡D €‡D  ‡D À‡D à‡D  ˆD  ˆD @ˆD `ˆD €ˆD  ˆD ÀˆD àˆD  ‰D  ‰D @‰D `‰D €‰D  ‰D À‰D à‰D  ŠD  ŠD @ŠD `ŠD €ŠD  ŠD ÀŠD àŠD  ‹D  ‹D @‹D `‹D €‹D  ‹D À‹D à‹D  ŒD  ŒD @ŒD `ŒD €ŒD  ŒD ÀŒD àŒD  D  D @D `D €D  D ÀD àD  D  D @D `D €D  D ÀD àD  D  D @D `D €D  D ÀD àD  D  D @D `D €D  D ÀD àD  ‘D  ‘D @‘D `‘D €‘D  ‘D À‘D à‘D  ’D  ’D @’D `’D €’D  ’D À’D à’D  “D  “D @“D `“D €“D  “D À“D à“D  ”D  ”D @”D `”D €”D  ”D À”D à”D  •D  •D @•D `•D €•D  •D À•D à•D  –D  –D @–D `–D €–D  –D À–D à–D  —D  —D @—D `—D €—D  —D À—D à—D  ˜D  ˜D @˜D `˜D €˜D  ˜D À˜D à˜D  ™D  ™D @™D `™D €™D  ™D À™D à™D  šD  šD @šD `šD €šD  šD ÀšD àšD  ›D  ›D @›D `›D €›D  ›D À›D à›D  œD  œD @œD `œD €œD  œD ÀœD àœD  D  D @D `D €D  D ÀD àD  D  D @D `D €D  D ÀD àD  ŸD  ŸD @ŸD `ŸD €ŸD  ŸD ÀŸD àŸD   D   D @ D ` D € D   D À D à D  ¡D  ¡D @¡D `¡D €¡D  ¡D À¡D à¡D  ¢D  ¢D @¢D `¢D €¢D  ¢D À¢D à¢D  £D  £D @£D `£D €£D  £D À£D à£D  ¤D  ¤D @¤D `¤D €¤D  ¤D À¤D à¤D  ¥D  ¥D @¥D `¥D €¥D  ¥D À¥D à¥D  ¦D  ¦D @¦D `¦D €¦D  ¦D À¦D à¦D  §D  §D @§D `§D €§D  §D À§D à§D  ¨D  ¨D @¨D `¨D €¨D  ¨D À¨D à¨D  ©D  ©D @©D `©D €©D  ©D À©D à©D  ªD  ªD @ªD `ªD €ªD  ªD ÀªD àªD  «D  «D @«D `«D €«D  «D À«D à«D  ¬D  ¬D @¬D `¬D €¬D  ¬D À¬D à¬D  ­D  ­D @­D `­D €­D  ­D À­D à­D  ®D  ®D @®D `®D €®D  ®D À®D à®D  ¯D  ¯D @¯D `¯D €¯D  ¯D À¯D à¯D  °D  °D @°D `°D €°D  °D À°D à°D  ±D  ±D @±D `±D €±D  ±D À±D à±D  ²D  ²D @²D `²D €²D  ²D À²D à²D  ³D  ³D @³D `³D €³D  ³D À³D à³D  ´D  ´D @´D `´D €´D  ´D À´D à´D  µD  µD @µD `µD €µD  µD ÀµD àµD  ¶D  ¶D @¶D `¶D €¶D  ¶D À¶D à¶D  ·D  ·D @·D `·D €·D  ·D À·D à·D  ¸D  ¸D @¸D `¸D €¸D  ¸D À¸D à¸D  ¹D  ¹D @¹D `¹D €¹D  ¹D À¹D à¹D  ºD  ºD @ºD `ºD €ºD  ºD ÀºD àºD  »D  »D @»D `»D €»D  »D À»D à»D  ¼D  ¼D @¼D `¼D €¼D  ¼D À¼D à¼D  ½D  ½D @½D `½D €½D  ½D À½D à½D  ¾D  ¾D @¾D `¾D €¾D  ¾D À¾D à¾D  ¿D  ¿D @¿D `¿D €¿D  ¿D À¿D à¿D  ÀD  ÀD @ÀD `ÀD €ÀD  ÀD ÀÀD àÀD  ÁD  ÁD @ÁD `ÁD €ÁD  ÁD ÀÁD àÁD  ÂD  ÂD @ÂD `ÂD €ÂD  ÂD ÀÂD àÂD  ÃD  ÃD @ÃD `ÃD €ÃD  ÃD ÀÃD àÃD  ÄD  ÄD @ÄD `ÄD €ÄD  ÄD ÀÄD àÄD  ÅD  ÅD @ÅD `ÅD €ÅD  ÅD ÀÅD àÅD  ÆD  ÆD @ÆD `ÆD €ÆD  ÆD ÀÆD àÆD  ÇD  ÇD @ÇD `ÇD €ÇD  ÇD ÀÇD àÇD  ÈD  ÈD @ÈD `ÈD €ÈD  ÈD ÀÈD àÈD  ÉD  ÉD @ÉD `ÉD €ÉD  ÉD ÀÉD àÉD  ÊD  ÊD @ÊD `ÊD €ÊD  ÊD ÀÊD àÊD  ËD  ËD @ËD `ËD €ËD  ËD ÀËD àËD  ÌD  ÌD @ÌD `ÌD €ÌD  ÌD ÀÌD àÌD  ÍD  ÍD @ÍD `ÍD €ÍD  ÍD ÀÍD àÍD  ÎD  ÎD @ÎD `ÎD €ÎD  ÎD ÀÎD àÎD  ÏD  ÏD @ÏD `ÏD €ÏD  ÏD ÀÏD àÏD  ĞD  ĞD @ĞD `ĞD €ĞD  ĞD ÀĞD àĞD  ÑD  ÑD @ÑD `ÑD €ÑD  ÑD ÀÑD àÑD  ÒD  ÒD @ÒD `ÒD €ÒD  ÒD ÀÒD àÒD  ÓD  ÓD @ÓD `ÓD €ÓD  ÓD ÀÓD àÓD  ÔD  ÔD @ÔD `ÔD €ÔD  ÔD ÀÔD àÔD  ÕD  ÕD @ÕD `ÕD €ÕD  ÕD ÀÕD àÕD  ÖD  ÖD @ÖD `ÖD €ÖD  ÖD ÀÖD àÖD  ×D  ×D @×D `×D €×D  ×D À×D à×D  ØD  ØD @ØD `ØD €ØD  ØD ÀØD àØD  ÙD  ÙD @ÙD `ÙD €ÙD  ÙD ÀÙD àÙD  ÚD  ÚD @ÚD `ÚD €ÚD  ÚD ÀÚD àÚD  ÛD  ÛD @ÛD `ÛD €ÛD  ÛD ÀÛD àÛD  ÜD  ÜD @ÜD `ÜD €ÜD  ÜD ÀÜD àÜD  İD  İD @İD `İD €İD  İD ÀİD àİD  ŞD  ŞD @ŞD `ŞD €ŞD  ŞD ÀŞD àŞD  ßD  ßD @ßD `ßD €ßD  ßD ÀßD àßD  àD  àD @àD `àD €àD  àD ÀàD ààD  áD  áD @áD `áD €áD  áD ÀáD àáD  âD  âD @âD `âD €âD  âD ÀâD àâD  ãD  ãD @ãD `ãD €ãD  ãD ÀãD àãD  äD  äD @äD `äD €äD  äD ÀäD àäD  åD  åD @åD `åD €åD  åD ÀåD àåD  æD  æD @æD `æD €æD  æD ÀæD àæD  çD  çD @çD `çD €çD  çD ÀçD àçD  èD  èD @èD `èD €èD  èD ÀèD àèD  éD  éD @éD `éD €éD  éD ÀéD àéD  êD  êD @êD `êD €êD  êD ÀêD àêD  ëD  ëD @ëD `ëD €ëD  ëD ÀëD àëD  ìD  ìD @ìD `ìD €ìD  ìD ÀìD àìD  íD  íD @íD `íD €íD  íD ÀíD àíD  îD  îD @îD `îD €îD  îD ÀîD àîD  ïD  ïD @ïD `ïD €ïD  ïD ÀïD àïD  ğD  ğD @ğD `ğD €ğD  ğD ÀğD àğD  ñD  ñD @ñD `ñD €ñD  ñD ÀñD àñD  òD  òD @òD `òD €òD  òD ÀòD àòD  óD  óD @óD `óD €óD  óD ÀóD àóD  ôD  ôD @ôD `ôD €ôD  ôD ÀôD àôD  õD  õD @õD `õD €õD  õD ÀõD àõD  öD  öD @öD `öD €öD  öD ÀöD àöD  ÷D  ÷D @÷D `÷D €÷D  ÷D À÷D à÷D  øD  øD @øD `øD €øD  øD ÀøD àøD  ùD  ùD @ùD `ùD €ùD  ùD ÀùD àùD  úD  úD @úD `úD €úD  úD ÀúD àúD  ûD  ûD @ûD `ûD €ûD  ûD ÀûD àûD  üD  üD @üD `üD €üD  üD ÀüD àüD  ıD  ıD @ıD `ıD €ıD  ıD ÀıD àıD  şD  şD @şD `şD €şD  şD ÀşD àşD  ÿD  ÿD @ÿD `ÿD €ÿD  ÿD ÀÿD àÿD   E  E   E 0 E @ E P E ` E p E € E  E   E ° E À E Ğ E à E ğ E  E E  E 0E @E PE `E pE €E E  E °E ÀE ĞE àE ğE  E E  E 0E @E PE `E pE €E E  E °E ÀE ĞE àE ğE  E E  E 0E @E PE `E pE €E E  E °E ÀE ĞE àE ğE  E E  E 0E @E PE `E pE €E E  E °E ÀE ĞE àE ğE  E E  E 0E @E PE `E pE €E E  E °E ÀE ĞE àE ğE  E E  E 0E @E PE `E pE €E E  E °E ÀE ĞE àE ğE  E E  E 0E @E PE `E pE €E E  E °E ÀE ĞE àE ğE  E E  E 0E @E PE `E pE €E E  E °E ÀE ĞE àE ğE  	E 	E  	E 0	E @	E P	E `	E p	E €	E 	E  	E °	E À	E Ğ	E à	E ğ	E  
+E 
+E  
+E 0
+E @
+E P
+E `
+E p
+E €
+E 
+E  
+E °
+E À
+E Ğ
+E à
+E ğ
+E  E E  E 0E @E PE `E pE €E E  E °E ÀE ĞE àE ğE  E E  E 0E @E PE `E pE €E E  E °E ÀE ĞE àE ğE  E E  E 0E @E PE `E pE €E E  E °E ÀE ĞE àE ğE  E E  E 0E @E PE `E pE €E E  E °E ÀE ĞE àE ğE  E E  E 0E @E PE `E pE €E E  E °E ÀE ĞE àE ğE  E E  E 0E @E PE `E pE €E E  E °E ÀE ĞE àE ğE  E E  E 0E @E PE `E pE €E E  E °E ÀE ĞE àE ğE  E E  E 0E @E PE `E pE €E E  E °E ÀE ĞE àE ğE  E E  E 0E @E PE `E pE €E E  E °E ÀE ĞE àE ğE  E E  E 0E @E PE `E pE €E E  E °E ÀE ĞE àE ğE  E E  E 0E @E PE `E pE €E E  E °E ÀE ĞE àE ğE  E E  E 0E @E PE `E pE €E E  E °E ÀE ĞE àE ğE  E E  E 0E @E PE `E pE €E E  E °E ÀE ĞE àE ğE  E E  E 0E @E PE `E pE €E E  E °E ÀE ĞE àE ğE  E E  E 0E @E PE `E pE €E E  E °E ÀE ĞE àE ğE  E E  E 0E @E PE `E pE €E E  E °E ÀE ĞE àE ğE  E E  E 0E @E PE `E pE €E E  E °E ÀE ĞE àE ğE  E E  E 0E @E PE `E pE €E E  E °E ÀE ĞE àE ğE  E E  E 0E @E PE `E pE €E E  E °E ÀE ĞE àE ğE  E E  E 0E @E PE `E pE €E E  E °E ÀE ĞE àE ğE  E E  E 0E @E PE `E pE €E E  E °E ÀE ĞE àE ğE   E  E   E 0 E @ E P E ` E p E € E  E   E ° E À E Ğ E à E ğ E  !E !E  !E 0!E @!E P!E `!E p!E €!E !E  !E °!E À!E Ğ!E à!E ğ!E  "E "E  "E 0"E @"E P"E `"E p"E €"E "E  "E °"E À"E Ğ"E à"E ğ"E  #E #E  #E 0#E @#E P#E `#E p#E €#E #E  #E °#E À#E Ğ#E à#E ğ#E  $E $E  $E 0$E @$E P$E `$E p$E €$E $E  $E °$E À$E Ğ$E à$E ğ$E  %E %E  %E 0%E @%E P%E `%E p%E €%E %E  %E °%E À%E Ğ%E à%E ğ%E  &E &E  &E 0&E @&E P&E `&E p&E €&E &E  &E °&E À&E Ğ&E à&E ğ&E  'E 'E  'E 0'E @'E P'E `'E p'E €'E 'E  'E °'E À'E Ğ'E à'E ğ'E  (E (E  (E 0(E @(E P(E `(E p(E €(E (E  (E °(E À(E Ğ(E à(E ğ(E  )E )E  )E 0)E @)E P)E `)E p)E €)E )E  )E °)E À)E Ğ)E à)E ğ)E  *E *E  *E 0*E @*E P*E `*E p*E €*E *E  *E °*E À*E Ğ*E à*E ğ*E  +E +E  +E 0+E @+E P+E `+E p+E €+E +E  +E °+E À+E Ğ+E à+E ğ+E  ,E ,E  ,E 0,E @,E P,E `,E p,E €,E ,E  ,E °,E À,E Ğ,E à,E ğ,E  -E -E  -E 0-E @-E P-E `-E p-E €-E -E  -E °-E À-E Ğ-E à-E ğ-E  .E .E  .E 0.E @.E P.E `.E p.E €.E .E  .E °.E À.E Ğ.E à.E ğ.E  /E /E  /E 0/E @/E P/E `/E p/E €/E /E  /E °/E À/E Ğ/E à/E ğ/E  0E 0E  0E 00E @0E P0E `0E p0E €0E 0E  0E °0E À0E Ğ0E à0E ğ0E  1E 1E  1E 01E @1E P1E `1E p1E €1E 1E  1E °1E À1E Ğ1E à1E ğ1E  2E 2E  2E 02E @2E P2E `2E p2E €2E 2E  2E °2E À2E Ğ2E à2E ğ2E  3E 3E  3E 03E @3E P3E `3E p3E €3E 3E  3E °3E À3E Ğ3E à3E ğ3E  4E 4E  4E 04E @4E P4E `4E p4E €4E 4E  4E °4E À4E Ğ4E à4E ğ4E  5E 5E  5E 05E @5E P5E `5E p5E €5E 5E  5E °5E À5E Ğ5E à5E ğ5E  6E 6E  6E 06E @6E P6E `6E p6E €6E 6E  6E °6E À6E Ğ6E à6E ğ6E  7E 7E  7E 07E @7E P7E `7E p7E €7E 7E  7E °7E À7E Ğ7E à7E ğ7E  8E 8E  8E 08E @8E P8E `8E p8E €8E 8E  8E °8E À8E Ğ8E à8E ğ8E  9E 9E  9E 09E @9E P9E `9E p9E €9E 9E  9E °9E À9E Ğ9E à9E ğ9E  :E :E  :E 0:E @:E P:E `:E p:E €:E :E  :E °:E À:E Ğ:E à:E ğ:E  ;E ;E  ;E 0;E @;E P;E `;E p;E €;E ;E  ;E °;E À;E Ğ;E à;E ğ;E  <E <E  <E 0<E @<E P<E `<E p<E €<E <E  <E °<E À<E Ğ<E à<E ğ<E  =E =E  =E 0=E @=E P=E `=E p=E €=E =E  =E °=E À=E Ğ=E à=E ğ=E  >E >E  >E 0>E @>E P>E `>E p>E €>E >E  >E °>E À>E Ğ>E à>E ğ>E  ?E ?E  ?E 0?E @?E P?E `?E p?E €?E ?E  ?E °?E À?E Ğ?E à?E ğ?E  @E @E  @E 0@E @@E P@E `@E p@E €@E @E  @E °@E À@E Ğ@E à@E ğ@E  AE AE  AE 0AE @AE PAE `AE pAE €AE AE  AE °AE ÀAE ĞAE àAE ğAE  BE BE  BE 0BE @BE PBE `BE pBE €BE BE  BE °BE ÀBE ĞBE àBE ğBE  CE CE  CE 0CE @CE PCE `CE pCE €CE CE  CE °CE ÀCE ĞCE àCE ğCE  DE DE  DE 0DE @DE PDE `DE pDE €DE DE  DE °DE ÀDE ĞDE àDE ğDE  EE EE  EE 0EE @EE PEE `EE pEE €EE EE  EE °EE ÀEE ĞEE àEE ğEE  FE FE  FE 0FE @FE PFE `FE pFE €FE FE  FE °FE ÀFE ĞFE àFE ğFE  GE GE  GE 0GE @GE PGE `GE pGE €GE GE  GE °GE ÀGE ĞGE àGE ğGE  HE HE  HE 0HE @HE PHE `HE pHE €HE HE  HE °HE ÀHE ĞHE àHE ğHE  IE IE  IE 0IE @IE PIE `IE pIE €IE IE  IE °IE ÀIE ĞIE àIE ğIE  JE JE  JE 0JE @JE PJE `JE pJE €JE JE  JE °JE ÀJE ĞJE àJE ğJE  KE KE  KE 0KE @KE PKE `KE pKE €KE KE  KE °KE ÀKE ĞKE àKE ğKE  LE LE  LE 0LE @LE PLE `LE pLE €LE LE  LE °LE ÀLE ĞLE àLE ğLE  ME ME  ME 0ME @ME PME `ME pME €ME ME  ME °ME ÀME ĞME àME ğME  NE NE  NE 0NE @NE PNE `NE pNE €NE NE  NE °NE ÀNE ĞNE àNE ğNE  OE OE  OE 0OE @OE POE `OE pOE €OE OE  OE °OE ÀOE ĞOE àOE ğOE  PE PE  PE 0PE @PE PPE `PE pPE €PE PE  PE °PE ÀPE ĞPE àPE ğPE  QE QE  QE 0QE @QE PQE `QE pQE €QE QE  QE °QE ÀQE ĞQE àQE ğQE  RE RE  RE 0RE @RE PRE `RE pRE €RE RE  RE °RE ÀRE ĞRE àRE ğRE  SE SE  SE 0SE @SE PSE `SE pSE €SE SE  SE °SE ÀSE ĞSE àSE ğSE  TE TE  TE 0TE @TE PTE `TE pTE €TE TE  TE °TE ÀTE ĞTE àTE ğTE  UE UE  UE 0UE @UE PUE `UE pUE €UE UE  UE °UE ÀUE ĞUE àUE ğUE  VE VE  VE 0VE @VE PVE `VE pVE €VE VE  VE °VE ÀVE ĞVE àVE ğVE  WE WE  WE 0WE @WE PWE `WE pWE €WE WE  WE °WE ÀWE ĞWE àWE ğWE  XE XE  XE 0XE @XE PXE `XE pXE €XE XE  XE °XE ÀXE ĞXE àXE ğXE  YE YE  YE 0YE @YE PYE `YE pYE €YE YE  YE °YE ÀYE ĞYE àYE ğYE  ZE ZE  ZE 0ZE @ZE PZE `ZE pZE €ZE ZE  ZE °ZE ÀZE ĞZE àZE ğZE  [E [E  [E 0[E @[E P[E `[E p[E €[E [E  [E °[E À[E Ğ[E à[E ğ[E  \E \E  \E 0\E @\E P\E `\E p\E €\E \E  \E °\E À\E Ğ\E à\E ğ\E  ]E ]E  ]E 0]E @]E P]E `]E p]E €]E ]E  ]E °]E À]E Ğ]E à]E ğ]E  ^E ^E  ^E 0^E @^E P^E `^E p^E €^E ^E  ^E °^E À^E Ğ^E à^E ğ^E  _E _E  _E 0_E @_E P_E `_E p_E €_E _E  _E °_E À_E Ğ_E à_E ğ_E  `E `E  `E 0`E @`E P`E ``E p`E €`E `E  `E °`E À`E Ğ`E à`E ğ`E  aE aE  aE 0aE @aE PaE `aE paE €aE aE  aE °aE ÀaE ĞaE àaE ğaE  bE bE  bE 0bE @bE PbE `bE pbE €bE bE  bE °bE ÀbE ĞbE àbE ğbE  cE cE  cE 0cE @cE PcE `cE pcE €cE cE  cE °cE ÀcE ĞcE àcE ğcE  dE dE  dE 0dE @dE PdE `dE pdE €dE dE  dE °dE ÀdE ĞdE àdE ğdE  eE eE  eE 0eE @eE PeE `eE peE €eE eE  eE °eE ÀeE ĞeE àeE ğeE  fE fE  fE 0fE @fE PfE `fE pfE €fE fE  fE °fE ÀfE ĞfE àfE ğfE  gE gE  gE 0gE @gE PgE `gE pgE €gE gE  gE °gE ÀgE ĞgE àgE ğgE  hE hE  hE 0hE @hE PhE `hE phE €hE hE  hE °hE ÀhE ĞhE àhE ğhE  iE iE  iE 0iE @iE PiE `iE piE €iE iE  iE °iE ÀiE ĞiE àiE ğiE  jE jE  jE 0jE @jE PjE `jE pjE €jE jE  jE °jE ÀjE ĞjE àjE ğjE  kE kE  kE 0kE @kE PkE `kE pkE €kE kE  kE °kE ÀkE ĞkE àkE ğkE  lE lE  lE 0lE @lE PlE `lE plE €lE lE  lE °lE ÀlE ĞlE àlE ğlE  mE mE  mE 0mE @mE PmE `mE pmE €mE mE  mE °mE ÀmE ĞmE àmE ğmE  nE nE  nE 0nE @nE PnE `nE pnE €nE nE  nE °nE ÀnE ĞnE ànE ğnE  oE oE  oE 0oE @oE PoE `oE poE €oE oE  oE °oE ÀoE ĞoE àoE ğoE  pE pE  pE 0pE @pE PpE `pE ppE €pE pE  pE °pE ÀpE ĞpE àpE ğpE  qE qE  qE 0qE @qE PqE `qE pqE €qE qE  qE °qE ÀqE ĞqE àqE ğqE  rE rE  rE 0rE @rE PrE `rE prE €rE rE  rE °rE ÀrE ĞrE àrE ğrE  sE sE  sE 0sE @sE PsE `sE psE €sE sE  sE °sE ÀsE ĞsE àsE ğsE  tE tE  tE 0tE @tE PtE `tE ptE €tE tE  tE °tE ÀtE ĞtE àtE ğtE  uE uE  uE 0uE @uE PuE `uE puE €uE uE  uE °uE ÀuE ĞuE àuE ğuE  vE vE  vE 0vE @vE PvE `vE pvE €vE vE  vE °vE ÀvE ĞvE àvE ğvE  wE wE  wE 0wE @wE PwE `wE pwE €wE wE  wE °wE ÀwE ĞwE àwE ğwE  xE xE  xE 0xE @xE PxE `xE pxE €xE xE  xE °xE ÀxE ĞxE àxE ğxE  yE yE  yE 0yE @yE PyE `yE pyE €yE yE  yE °yE ÀyE ĞyE àyE ğyE  zE zE  zE 0zE @zE PzE `zE pzE €zE zE  zE °zE ÀzE ĞzE àzE ğzE  {E {E  {E 0{E @{E P{E `{E p{E €{E {E  {E °{E À{E Ğ{E à{E ğ{E  |E |E  |E 0|E @|E P|E `|E p|E €|E |E  |E °|E À|E Ğ|E à|E ğ|E  }E }E  }E 0}E @}E P}E `}E p}E €}E }E  }E °}E À}E Ğ}E à}E ğ}E  ~E ~E  ~E 0~E @~E P~E `~E p~E €~E ~E  ~E °~E À~E Ğ~E à~E ğ~E  E E  E 0E @E PE `E pE €E E  E °E ÀE ĞE àE ğEÓBLK 0    lz4        S       S      @ ¿½kG*¢¯[‚rdï   O @    ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ'P     ÓBLK 0    lz4        S       S      @ ¿½kG*¢¯[‚rdï   O @    ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ'P     ÓBLK 0    lz4        3       3        ïèŒ]ÇÕ9jkÛU¬8ò   /      ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿP     ÓBLK 0    lz4        3       3        ïèŒ]ÇÕ9jkÛU¬8ò   /      ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿP     ÓBLK 0    lz4        3       3        ïèŒ]ÇÕ9jkÛU¬8ò   /      ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿP     ÓBLK 0    lz4        3       3        ïèŒ]ÇÕ9jkÛU¬8ò   /      ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿP     ÓBLK 0    lz4        3       3        ïèŒ]ÇÕ9jkÛU¬8ò   /      ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿP     ÓBLK 0    lz4        S       S      @ ¿½kG*¢¯[‚rdï   O @    ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ'P     ÓBLK 0    lz4        S       S      @ ¿½kG*¢¯[‚rdï   O @    ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ'P     ÓBLK 0    lz4        S       S      @ ¿½kG*¢¯[‚rdï   O @    ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ'P     ÓBLK 0    lz4        S       S      @ ¿½kG*¢¯[‚rdï   O @    ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ'P     ÓBLK 0    lz4        S       S      @ ¿½kG*¢¯[‚rdï   O @    ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ'P     ÓBLK 0    lz4        S       S      @ ¿½kG*¢¯[‚rdï   O @    ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ'P     ÓBLK 0    lz4        S       S      @ ¿½kG*¢¯[‚rdï   O @    ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ'P     ÓBLK 0    lz4        S       S      @ ¿½kG*¢¯[‚rdï   O @    ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ'P     #ASDF BLOCK INDEX
+%YAML 1.1
+---
+- 9995
+- 26505
+- 26642
+- 26779
+- 26884
+- 26989
+- 27094
+- 27199
+- 27304
+- 27441
+- 27578
+- 27715
+- 27852
+- 27989
+- 28126
+- 28263
+...
