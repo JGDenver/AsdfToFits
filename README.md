@@ -76,9 +76,16 @@ If you need any of these, keep the `.asdf` file and read it with
 
 ### Opening the app
 
-- **macOS says the app cannot be opened, or is from an unidentified developer.** The builds
-  are not signed with an Apple developer certificate. Right-click the app and choose
-  *Open*; if macOS still refuses, allow it under *System Settings > Privacy & Security*.
+- **macOS says "ASDF to FITS.app" Not Opened: "Apple could not verify…".** The builds are
+  not signed and notarised with an Apple developer certificate, so macOS blocks them the
+  first time. The app is not damaged. To allow it:
+  1. Press **Done** in the warning (not *Move to Trash*).
+  2. Open **System Settings > Privacy & Security** and scroll down to *Security*.
+  3. Next to the message about "ASDF to FITS", press **Open Anyway**, then confirm.
+
+  This is needed once. On macOS 15 and later, right-clicking and choosing *Open* no longer
+  gets past this warning. If you are comfortable with Terminal, this does the same thing:
+  `xattr -dr com.apple.quarantine "/Applications/ASDF to FITS.app"`
 - **Windows shows "Windows protected your PC".** Same cause. Choose *More info*, then
   *Run anyway*. Some antivirus programs also flag apps packaged this way.
 - **Linux: nothing happens, or an error mentions the `xcb` platform plugin.** Qt needs a
