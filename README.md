@@ -3,10 +3,12 @@
 A small desktop app that converts Nancy Grace Roman Space Telescope `.asdf` files to
 `.fits`, for macOS, Windows and Linux.
 
-It writes the science image of each file into a FITS file that tools such as DS9, SAOImage,
-Siril or astropy can open. **It copies the science array only**: no metadata, no
-coordinates (WCS), and no error or data-quality arrays. See
-[What is not converted](#what-is-not-converted) before relying on the output.
+It writes the science image of each file into a FITS file that tools such as DS9, Siril,
+PixInsight, ASTAP or astropy can open. The FITS header carries the **sky coordinates**, so
+the image is already plate solved, and the main details of the observation: telescope,
+filter, exposure time, dates and programme. See
+[What is in the FITS file](#what-is-in-the-fits-file) for the full list and for what is
+left out.
 
 ## Features
 
@@ -74,21 +76,48 @@ asdf-to-fits
    - `–` skipped, because the output already exists
    - `✗` failed, with the reason
 
-## What is not converted
+## What is in the FITS file
 
-The FITS file contains one thing: the science array (`data`) in the primary HDU, with only
-the minimal header FITS requires.
+One image, the science array (`data`), in the primary HDU, and a header with:
 
-Left behind in the ASDF file:
+| Header entries | Meaning |
+|---|---|
+| `CTYPE`, `CRPIX`, `CRVAL`, `CD`, `RADESYS` | Sky coordinates (WCS), ICRS |
+| `RA`, `DEC`, `PIXSCALE` | Image centre in degrees, pixel size in arcseconds |
+| `TELESCOP`, `INSTRUME`, `DETECTOR`, `FILTER` | Roman, WFI, detector (single images), filter |
+| `EXPTIME` | Exposure time in seconds |
+| `DATE-OBS`, `DATE-END`, `DATE-AVG` | Start, end and (mosaics) midpoint, in UTC |
+| `BUNIT`, `PHOTMJSR` | Brightness unit; for DN/s images, the factor to MJy/sr |
+| `PROGRAM`, `TITLE`, `PRODTYPE`, `SKYCELL` | Programme number and title, product type, mosaic sky cell |
+| `ORIGIN`, `CALSOFT`, `CALVER` | Where and with what software the Roman file was made |
+| `ORIGFILE`, `CREATOR` | The source `.asdf` file and the version of this app |
 
-- **Coordinates (WCS).** Roman stores them as a GWCS object, which has no simple FITS
-  equivalent. The FITS image has pixel positions only, so it cannot be aligned to the sky
-  or plate-matched without the original file.
-- **Metadata.** Exposure time, filter, detector, observation date, units and everything
-  else in the Roman metadata are not written to the FITS header.
-- **Error and data-quality arrays** (`err`, `dq` and similar).
+Anything the Roman file does not contain is left out of the header.
 
-If you need any of these, keep the `.asdf` file and read it with
+**How accurate the coordinates are.** The log line for each file says which case applied:
+
+- `coordinates: exact`: mosaics (coadds) use a plain tangent-plane projection, which FITS
+  stores exactly.
+- `coordinates: fitted to within N pixel`: single-detector images include the telescope's
+  optical distortion, which FITS cannot store directly. It is fitted with the standard SIP
+  convention (`CTYPE` ends in `-SIP`), and the remaining error is recorded as `WCSFITER`.
+  On a real calibrated image the fit was within 0.001 pixel. Software that ignores SIP
+  terms will be off by up to a few pixels at the image edges.
+- `no coordinates in this file`: the Roman file has none, for example uncalibrated ramps.
+
+Every coordinate header is checked against the Roman original across the image before it
+is written; if it disagrees by more than half a pixel it is left out and the log says so.
+
+**Brightness units.** Mosaics are in MJy/sr. Single images are in MJy/sr if the Roman
+pipeline's flux step has run, otherwise in DN/s, with `PHOTMJSR` giving the conversion.
+
+### What is not converted
+
+- **Error, weight, variance and data-quality arrays.**
+- **The rest of the Roman metadata**: per-exposure details of a mosaic's inputs, pointing
+  and guide-star data, reference files, calibration logs.
+
+If you need these, keep the `.asdf` file and read it with
 [`roman_datamodels`](https://github.com/spacetelescope/roman_datamodels).
 
 ## Problems you might run into
@@ -138,10 +167,11 @@ If you need any of these, keep the `.asdf` file and read it with
 
 ### How far this has been tested
 
-- Conversion has been checked with small generated sample files (in `samples/`), not yet
-  with real Roman observations.
-- Every build is checked automatically: it must convert the samples correctly, refuse to
-  overwrite, and open its window.
+- Conversion, coordinates and header have been checked on real Roman commissioning data:
+  visit mosaics (coadds) in three filters and one single-detector calibrated image. Other
+  product types have not been tried.
+- Every build is checked automatically: it must convert the samples correctly, write the
+  expected coordinates and header, refuse to overwrite, and open its window.
 - The window has been used by hand on an Apple Silicon Mac only. Drag and drop, the file
   browser and the links have not yet been tried by hand on Windows, Linux or Intel Macs.
 
@@ -195,6 +225,7 @@ On a Mac, `./build.sh` builds and then installs the app into `/Applications`.
 | `make_notices.py` | Collects third-party licence texts into each build |
 | `make_icon.py` | Draws the icon |
 | `samples/` | Small synthetic test files, not telescope data |
+| `make_samples.py` | Regenerates `samples/fake_mosaic.asdf` |
 | `.github/workflows/build.yml` | Builds and checks every version on GitHub |
 
 ## Notes for developers and forks

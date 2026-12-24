@@ -1,10 +1,7 @@
 """ASDF to FITS: a small desktop app that converts Roman .asdf files to .fits.
 
-The conversion is the one from the guide:
-
-    with rdm.open(src) as model:
-        hdu = fits.PrimaryHDU(data=model.data)
-        hdu.writeto(dst, overwrite=False)
+Each FITS file holds the science image, with the sky coordinates (WCS) and the main
+metadata (telescope, filter, exposure, dates, programme) in its header.
 
 Run with no arguments for the window, or headless:
 
@@ -24,7 +21,7 @@ from pathlib import Path
 APP_NAME = "ASDF to FITS"
 # Semantic versioning (MAJOR.MINOR.PATCH). This line is the single place the version is
 # set: build.py reads it for the packaged apps, and a release is tagged v<version>.
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 IS_MAC = sys.platform == "darwin"
 
 # Shown as clickable links at the bottom of the window; they open in the default browser.
@@ -41,22 +38,245 @@ class OutputExists(Exception):
     pass
 
 
-def _write(data, dst: Path, overwrite: bool) -> tuple[int, ...]:
+# Values Roman files use for "not filled in".
+_PLACEHOLDERS = ("", "?", "N/A", "None", "none", "dummy value")
+
+
+def _lookup(meta, path: str):
+    """A value from the Roman metadata, such as "exposure.start_time", or None.
+
+    Works on roman_datamodels objects and on the plain tree read with asdf alone.
+    """
+    node = meta
+    for key in path.split("."):
+        if node is None:
+            return None
+        try:
+            node = node[key]
+        except Exception:
+            node = getattr(node, key, None)
+    return node
+
+
+def _first(meta, *paths):
+    """The first of several metadata values that is actually filled in."""
+    for path in paths:
+        value = _lookup(meta, path)
+        if value is None:
+            continue
+        if isinstance(value, str) and value.strip() in _PLACEHOLDERS:
+            continue
+        if isinstance(value, (int, float)) and not isinstance(value, bool) and value <= -999999:
+            continue
+        return value
+    return None
+
+
+def _as_text(value) -> str | None:
+    """Header text limited to what FITS allows: printable ASCII, 68 characters."""
+    text = "".join(c if " " <= c <= "~" else "?" for c in str(value)).strip()
+    return text[:68] or None
+
+
+def _as_date(value) -> str | None:
+    """A UTC date and time in the FITS form, from an astropy Time or a string."""
+    try:
+        if getattr(value, "isscalar", True) is False:
+            return None
+        if hasattr(value, "utc"):
+            return str(value.utc.isot)
+        from astropy.time import Time
+
+        return str(Time(str(value), scale="utc").isot)
+    except Exception:
+        return None
+
+
+def _wcs_header(wcs, shape):
+    """FITS coordinate (WCS) cards for a Roman coordinate object.
+
+    Returns (header or None, short description for the log). Mosaics use a plain
+    tangent-plane projection, which FITS stores exactly. Single-detector images include
+    optical distortion, which is fitted with the SIP convention. Either way the result
+    is checked against the original across the image before it is used.
+    """
+    import warnings
+
+    import numpy as np
+    from astropy.io import fits
+    from astropy.wcs import WCS
+
+    ny, nx = shape
+    ys, xs = np.mgrid[0 : ny - 1 : 12j, 0 : nx - 1 : 12j]
+    ra, dec = wcs(xs, ys)
+
+    def error_in_pixels(header) -> float:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            ra2, dec2 = WCS(header).all_pix2world(xs, ys, 0)
+            scale = float(np.sqrt(abs(np.linalg.det(WCS(header).pixel_scale_matrix))))
+        off = np.hypot((ra - ra2) * np.cos(np.deg2rad(dec)), dec - dec2)
+        return float(np.nanmax(off) / scale)
+
+    transform = wcs.forward_transform
+    if (
+        type(transform).__name__ == "FITSImagingWCSTransform"
+        and type(getattr(transform, "projection", None)).__name__ == "Pix2Sky_Gnomonic"
+    ):
+        crpix = np.ravel(transform.crpix.value)
+        crval = np.ravel(transform.crval.value)
+        cdelt = np.ravel(transform.cdelt.value)
+        cd = np.reshape(transform.pc.value, (2, 2)) * cdelt[:, None]
+        header = fits.Header()
+        header["WCSAXES"] = (2, "Number of coordinate axes")
+        header["CTYPE1"] = ("RA---TAN", "Right ascension, gnomonic projection")
+        header["CTYPE2"] = ("DEC--TAN", "Declination, gnomonic projection")
+        header["CUNIT1"] = ("deg", "Units of CRVAL1 and the CD matrix")
+        header["CUNIT2"] = ("deg", "Units of CRVAL2 and the CD matrix")
+        header["CRPIX1"] = (float(crpix[0]) + 1, "Pixel coordinate of reference point")
+        header["CRPIX2"] = (float(crpix[1]) + 1, "Pixel coordinate of reference point")
+        header["CRVAL1"] = (float(crval[0]), "[deg] RA at reference point")
+        header["CRVAL2"] = (float(crval[1]), "[deg] Dec at reference point")
+        for i in (0, 1):
+            for j in (0, 1):
+                header[f"CD{i + 1}_{j + 1}"] = (float(cd[i, j]), "Coordinate transformation matrix")
+        header["RADESYS"] = ("ICRS", "Equatorial coordinate system")
+        if error_in_pixels(header) < 0.001:
+            return header, "coordinates: exact"
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        fitted = wcs.to_fits_sip(max_pix_error=0.01, max_inv_pix_error=0.01)
+    header = fits.Header()
+    for card in fitted.cards:
+        if not card.keyword.startswith("NAXIS") and card.keyword not in ("MJDREF", "WCSNAME"):
+            header.append(card)
+    error = error_in_pixels(header)
+    if error > 0.5:
+        return None, f"coordinates left out: FITS form is off by {error:.1f} pixels"
+    header["WCSFITER"] = (round(error, 6), "[pixel] Max error of this WCS vs Roman original")
+    return header, f"coordinates: fitted to within {max(error, 0.001):.3f} pixel"
+
+
+def fits_header(meta, shape, src: Path):
+    """The FITS header for a converted file: sky coordinates and the main metadata.
+
+    Returns (header, short description for the log). Never fails: anything missing or
+    unreadable in the Roman file is left out of the header.
+    """
+    from astropy.io import fits
+
+    header = fits.Header()
+    notes = []
+
+    def put(keyword: str, value, comment: str) -> None:
+        if value is None:
+            return
+        if isinstance(value, str) and len(value) + len(comment) > 60:
+            comment = ""  # a long value leaves no room for the comment
+        try:
+            header[keyword] = (value, comment)
+        except Exception:
+            pass
+
+    def text(*paths):
+        value = _first(meta, *paths)
+        return None if value is None else _as_text(value)
+
+    def number(*paths):
+        value = _first(meta, *paths)
+        try:
+            return None if value is None else float(value)
+        except Exception:
+            return None
+
+    put("TELESCOP", text("telescope"), "Telescope")
+    put("INSTRUME", text("instrument.name"), "Instrument")
+    put("DETECTOR", text("instrument.detector"), "Detector")
+    put("FILTER", text("instrument.optical_element"), "Optical element")
+    put(
+        "EXPTIME",
+        number("coadd_info.exposure_time", "exposure.effective_exposure_time", "exposure.exposure_time"),
+        "[s] Exposure time",
+    )
+    start = _first(meta, "coadd_info.time_first", "exposure.start_time")
+    end = _first(meta, "coadd_info.time_last", "exposure.end_time")
+    middle = _first(meta, "coadd_info.time_mean")
+    put("DATE-OBS", _as_date(start) if start is not None else None, "UTC start of observation")
+    put("DATE-END", _as_date(end) if end is not None else None, "UTC end of observation")
+    put("DATE-AVG", _as_date(middle) if middle is not None else None, "UTC midpoint of observation")
+    if "DATE-OBS" in header:
+        put("TIMESYS", "UTC", "Time scale of the dates")
+
+    # Brightness unit, as defined by the Roman data format: mosaics are MJy/sr; single
+    # images are MJy/sr once the pipeline's flux step has run, DN/s before that.
+    model = text("model_type") or ""
+    flux_step = text("cal_step.flux")
+    if "Mosaic" in model or flux_step == "COMPLETE":
+        put("BUNIT", "MJy/sr", "Brightness unit of the image")
+    elif flux_step is not None and len(shape) == 2:
+        put("BUNIT", "DN/s", "Brightness unit of the image")
+        put("PHOTMJSR", number("photometry.conversion_megajanskys"), "[MJy/sr] Flux giving 1 DN/s")
+
+    wcs = _lookup(meta, "wcs")
+    if wcs is not None and len(shape) == 2:
+        try:
+            cards, note = _wcs_header(wcs, shape)
+        except Exception as exc:
+            cards, note = None, f"coordinates left out: {type(exc).__name__}"
+        notes.append(note)
+        if cards is not None:
+            header.extend(cards, update=True)
+            try:
+                from astropy.wcs import WCS
+                import numpy as np
+                import warnings
+
+                with warnings.catch_warnings():
+                    warnings.simplefilter("ignore")
+                    solved = WCS(cards)
+                    ra, dec = solved.all_pix2world((shape[1] - 1) / 2, (shape[0] - 1) / 2, 0)
+                    scale = float(np.sqrt(abs(np.linalg.det(solved.pixel_scale_matrix)))) * 3600
+                put("RA", round(float(ra), 8), "[deg] RA of image centre")
+                put("DEC", round(float(dec), 8), "[deg] Dec of image centre")
+                put("PIXSCALE", round(scale, 6), "[arcsec] Pixel size on the sky")
+            except Exception:
+                pass
+    else:
+        notes.append("no coordinates in this file")
+
+    program = text("observation.program")
+    put("PROGRAM", int(program) if program and program.isdigit() else program, "Roman programme number")
+    put("TITLE", text("program.title"), "Programme title")
+    put("PRODTYPE", text("product_type"), "Roman product type")
+    put("SKYCELL", text("wcsinfo.skycell_name"), "Roman sky cell of this mosaic")
+    put("ORIGIN", text("origin"), "Where the Roman file was made")
+    put("CALSOFT", text("calibration_software_name"), "Calibration software")
+    put("CALVER", text("calibration_software_version"), "Calibration software version")
+    put("ORIGFILE", _as_text(src.name), "Roman file this was converted from")
+    put("CREATOR", f"{APP_NAME} {__version__}", "Software that wrote this file")
+    return header, "; ".join(notes)
+
+
+def _write(data, header, dst: Path, overwrite: bool) -> tuple[int, ...]:
     import numpy as np
     from astropy.io import fits
 
     data = np.asarray(data)
-    fits.PrimaryHDU(data=data).writeto(str(dst), overwrite=overwrite)
+    fits.PrimaryHDU(data=data, header=header).writeto(str(dst), overwrite=overwrite)
     return tuple(data.shape)
 
 
-def convert(src: Path, dst: Path, overwrite: bool = False) -> tuple[tuple[int, ...], bool]:
+def convert(src: Path, dst: Path, overwrite: bool = False) -> tuple[tuple[int, ...], bool, str]:
     """Write the science array of a Roman ASDF file to a FITS file.
+
+    The FITS header gets the sky coordinates and the main metadata (see fits_header).
 
     Opens the file with roman_datamodels. If that fails (for example Roman I-Sim
     products), falls back to the plain asdf library and reads roman -> data.
 
-    Returns (shape of the array written, whether the fallback was used).
+    Returns (shape of the array written, whether the fallback was used, a short note
+    about the coordinates for the log).
     """
     # Imported here so the window appears before these heavy libraries load.
     import asdf
@@ -69,19 +289,22 @@ def convert(src: Path, dst: Path, overwrite: bool = False) -> tuple[tuple[int, .
     try:
         with rdm.open(str(src)) as model:
             data = np.asarray(model.data)
+            header, note = fits_header(model.meta, data.shape, src)
     except Exception as first_error:
         try:
             with asdf.open(str(src)) as af:
                 tree = af.tree
                 roman = tree["roman"] if "roman" in tree else tree
-                return _write(roman["data"], dst, overwrite), True
+                data = np.asarray(roman["data"])
+                header, note = fits_header(_lookup(roman, "meta"), data.shape, src)
+                return _write(data, header, dst, overwrite), True, note
         except Exception as second_error:
             raise RuntimeError(
                 f"roman_datamodels could not open it ({type(first_error).__name__}: "
                 f"{first_error}); the plain asdf fallback also failed "
                 f"({type(second_error).__name__}: {second_error})"
             ) from second_error
-    return _write(data, dst, overwrite), False
+    return _write(data, header, dst, overwrite), False, note
 
 
 def find_asdf(folder: Path) -> list[Path]:
@@ -121,11 +344,11 @@ def run_headless(argv: list[str]) -> int:
         print("usage: --convert input.asdf output.fits [--overwrite]", file=sys.stderr)
         return 2
     try:
-        shape, fallback = convert(Path(args[1]), Path(args[2]), overwrite="--overwrite" in argv)
+        shape, fallback, note = convert(Path(args[1]), Path(args[2]), overwrite="--overwrite" in argv)
     except OutputExists as exc:
         print(f"output already exists: {exc}", file=sys.stderr)
         return 1
-    print(f"wrote {args[2]} shape={shape}" + (" (plain asdf fallback)" if fallback else ""))
+    print(f"wrote {args[2]} shape={shape} [{note}]" + (" (plain asdf fallback)" if fallback else ""))
     return 0
 
 
@@ -173,11 +396,12 @@ def run_gui(smoke: bool = False) -> int:
                     if dst in written:
                         raise ValueError(f"another file in this batch is already saved as {dst}")
                     dst.parent.mkdir(parents=True, exist_ok=True)
-                    shape, fallback = convert(src, dst, self.overwrite)
+                    shape, fallback, note = convert(src, dst, self.overwrite)
                     written.add(dst)
                     dims = " × ".join(str(n) for n in shape)
-                    note = "  [read with plain asdf]" if fallback else ""
-                    self.message.emit(f"✓ {src.name} → {dst.name}  ({dims}){note}")
+                    extra = f"  [{note}]" if note else ""
+                    extra += "  [read with plain asdf]" if fallback else ""
+                    self.message.emit(f"✓ {src.name} → {dst.name}  ({dims}){extra}")
                     done += 1
                 except OutputExists:
                     self.message.emit(f"– {src.name}: skipped, {dst.name} already exists")

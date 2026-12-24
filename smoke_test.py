@@ -1,4 +1,4 @@
-"""Checks a packaged build: converts the three sample files, then starts the window.
+"""Checks a packaged build: converts the sample files, then starts the window.
 
     python build.py && python smoke_test.py
 
@@ -13,7 +13,34 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 APP_NAME = "ASDF to FITS"
-SAMPLES = {"fake_image": (64, 64), "fake_ramp": (4, 32, 32), "plain_roman": (48, 48)}
+SAMPLES = {
+    "fake_image": (64, 64),
+    "fake_ramp": (4, 32, 32),
+    "plain_roman": (48, 48),
+    "fake_mosaic": (64, 64),
+}
+# What the header of the converted fake_mosaic sample must contain (see make_samples.py).
+MOSAIC_HEADER = {
+    "CTYPE1": "RA---TAN",
+    "CTYPE2": "DEC--TAN",
+    "CRPIX1": -99.5,
+    "CRPIX2": 201.5,
+    "CRVAL1": 160.0,
+    "CRVAL2": -57.2,
+    "CD1_1": -0.055 / 3600,
+    "CD2_2": 0.055 / 3600,
+    "TELESCOP": "ROMAN",
+    "INSTRUME": "WFI",
+    "FILTER": "F062",
+    "EXPTIME": 1200.0,
+    "DATE-OBS": "2026-10-23T06:00:00.000",
+    "DATE-END": "2026-10-23T06:30:00.000",
+    "DATE-AVG": "2026-10-23T06:15:00.000",
+    "BUNIT": "MJy/sr",
+    "PIXSCALE": 0.055,
+    "PROGRAM": 99999,
+    "PRODTYPE": "p_visit_coadd",
+}
 
 
 def executable() -> Path:
@@ -48,6 +75,17 @@ def main() -> int:
                 print(f"FAIL {name}: FITS data does not match the source array")
                 return 1
             print(f"ok   {name} {got.shape}")
+
+        header = fits.getheader(Path(tmp) / "fake_mosaic.fits")
+        for key, expected in MOSAIC_HEADER.items():
+            got = header.get(key)
+            same = got == expected if isinstance(expected, str) else (
+                got is not None and abs(got - expected) <= 1e-9 * max(1.0, abs(expected))
+            )
+            if not same:
+                print(f"FAIL header {key}: expected {expected!r}, got {got!r}")
+                return 1
+        print("ok   coordinates and metadata are in the FITS header")
 
         again = subprocess.run(
             [str(exe), "--convert", str(HERE / "samples" / "fake_image.asdf"),

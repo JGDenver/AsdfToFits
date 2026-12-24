@@ -2,8 +2,15 @@
 
 Versions follow [Semantic Versioning](https://semver.org). Dates are year-month-day.
 
-## Unreleased
+## 0.2.0 (2026-12-24)
 
+- FITS files now carry the sky coordinates (WCS), so converted images are plate solved:
+  exact for mosaics, and a SIP fit checked against the original for single-detector images.
+- FITS headers now include telescope, instrument, detector, filter, exposure time,
+  observation dates, image centre, pixel scale, brightness unit, programme, product type
+  and calibration software.
+- The log line for each file says how the coordinates were written.
+- The "Use the macOS file browser" option was removed.
 - New build for Linux on ARM (`Linux-arm64`), for example Linux virtual machines on
   Apple Silicon Macs.
 - The app can be installed with pip or pipx (`pyproject.toml`), which avoids the macOS
