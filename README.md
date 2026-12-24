@@ -250,7 +250,7 @@ To make a release:
 1. Set `__version__` in `asdf_to_fits.py` and add a section to `CHANGELOG.md`.
 2. Commit, then tag that commit `v` plus the version and push the tag:
    `git tag v0.2.0 && git push origin main v0.2.0`
-3. GitHub builds and checks all four apps and publishes them on the Releases page. The
+3. GitHub builds and checks every app and publishes them on the Releases page. The
    build stops if the tag and `__version__` disagree.
 
 ## Licence
