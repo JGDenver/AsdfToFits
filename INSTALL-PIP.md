@@ -58,9 +58,10 @@ The first install downloads about 400 MB of scientific libraries and takes a few
    ARM64 Python on Windows. winget installs ARM64 on these PCs unless you add
    `--architecture x64` as shown. To check what you have:
    ```
-   py -c "import platform; print(platform.machine())"
+   py -c "import sysconfig; print(sysconfig.get_platform())"
    ```
-   It should print `AMD64`.
+   It should print `win-amd64`. If it prints `win-arm64`, uninstall the ARM64 Python in
+   **Settings > Apps > Installed apps** and install the 64-bit one.
 2. Open **PowerShell** (or Terminal) from the Start menu.
 3. Install pipx:
    ```
