@@ -119,6 +119,30 @@ emulation.
    A console window stays open beside the app while it runs. That is normal for this
    kind of install.
 
+### If you get an error on Windows on ARM
+
+| What you see | What to do |
+|---|---|
+| `'pipx' is not recognized…` | Close the terminal and open a new one; the command only appears in terminals opened after step 5. If it still fails, type `py -m pipx` wherever these steps say `pipx`, for example `py -m pipx install …`. |
+| `'asdf-to-fits' is not recognized…` | Step 7 has not finished successfully yet, or the terminal was opened before it did. Run step 7, wait for it to end with "done", then open a new terminal. |
+| `'py' is not recognized…` | Python is not installed, or the terminal was open while it installed. Do step 2, then open a new terminal. |
+| The check in step 4 prints `win-arm64` | An ARM64 Python is still installed. Run `py -0p` to see where each Python is, uninstall the ARM64 one in **Settings > Apps > Installed apps**, open a new terminal and check again. |
+| `winget uninstall` says `No installed package found` | winget cannot always remove the ARM64 Python. Uninstall it in **Settings > Apps > Installed apps** instead. |
+| `platform.machine()` prints `ARM64` | Ignore it. That reports the PC's processor, not the type of Python. Use the check in step 4. |
+| Step 7 fails with errors mentioning `pyarrow`, `pyerfa`, "no matching distribution" or "building wheel" | pipx is using an ARM64 Python. Redo steps 1 to 6, then run step 7 again. |
+| Step 7 fails part-way for another reason, such as a lost connection | Run `pipx uninstall asdf-to-fits` to clear the partial install (an error here is fine), then run step 7 again. |
+| The window does not open, and the console shows an error | Copy the text from the console and report it in the repository's Issues. |
+
+To start again from a clean state:
+
+```
+pipx uninstall asdf-to-fits
+py -m pip uninstall pipx
+```
+
+Then uninstall every Python entry in **Settings > Apps > Installed apps** and begin at
+step 2.
+
 ## Linux
 
 These commands are for Ubuntu and Debian. On other distributions install `pipx` with your
@@ -201,8 +225,8 @@ To remove pipx itself afterwards:
 - **`asdf-to-fits: command not found`** (or "not recognized" on Windows). The terminal was
   opened before `pipx ensurepath` ran. Close it and open a new one.
 - **`pipx` is not recognized on Windows.** Installing Python does not install pipx; do
-  the "Install pipx" step for Windows first. If it is still not found after reopening the window, use
-  `py -m pipx` in place of `pipx`, for example `py -m pipx install …`.
+  the "Install pipx" step for Windows first. If it is still not found after reopening the
+  window, use `py -m pipx` in place of `pipx`, for example `py -m pipx install …`.
 - **The install fails on Windows with errors about `pyarrow` or `pyerfa`.** The PC is an
   ARM one and Python is the ARM64 version. Follow [Windows on ARM](#windows-on-arm).
 - **The install fails saying no matching version of `roman-datamodels` or
