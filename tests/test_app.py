@@ -103,7 +103,9 @@ class FileNames(TempDirCase):
     def test_same_file(self):
         upper, lower, other = self.tmp / "M31.fits", self.tmp / "m31.fits", self.tmp / "m32.fits"
         self.assertTrue(app.same_file(upper, upper))
-        self.assertFalse(app.same_file(upper, lower))  # neither exists yet
+        # Neither exists yet, so only the names can be compared. Windows paths compare
+        # equal regardless of letter case; macOS and Linux paths do not.
+        self.assertEqual(app.same_file(upper, lower), upper == lower)
         upper.write_bytes(b"x")
         # Where the file system ignores letter case these are one file; elsewhere, two.
         self.assertEqual(app.same_file(upper, lower), lower.exists())
