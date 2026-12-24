@@ -84,11 +84,35 @@ def render(size: int = SIZE) -> np.ndarray:
     return (rgba * 255).round().astype(np.uint8)
 
 
+def write_ico(image, path) -> None:
+    """Windows .ico holding PNG-compressed copies of the icon at the usual sizes."""
+    import struct
+
+    from PySide6.QtCore import QBuffer, QIODevice, Qt
+
+    blobs = []
+    for px in (16, 24, 32, 48, 64, 128, 256):
+        small = image.scaled(
+            px, px, Qt.AspectRatioMode.IgnoreAspectRatio, Qt.TransformationMode.SmoothTransformation
+        )
+        buf = QBuffer()
+        buf.open(QIODevice.OpenModeFlag.WriteOnly)
+        small.save(buf, "PNG")
+        blobs.append((px, bytes(buf.data())))
+    offset = 6 + 16 * len(blobs)
+    out = struct.pack("<HHH", 0, 1, len(blobs))
+    for px, blob in blobs:
+        out += struct.pack("<BBBBHHII", px % 256, px % 256, 0, 0, 1, 32, len(blob), offset)
+        offset += len(blob)
+    path.write_bytes(out + b"".join(blob for _, blob in blobs))
+
+
 def main() -> None:
     rgba = np.ascontiguousarray(render())
     image = QImage(rgba.data, SIZE, SIZE, 4 * SIZE, QImage.Format.Format_RGBA8888)
     png = HERE / "icon.png"
     image.save(str(png))
+    write_ico(image, HERE / "icon.ico")
 
     iconset = HERE / "icon.iconset"
     shutil.rmtree(iconset, ignore_errors=True)
@@ -103,7 +127,7 @@ def main() -> None:
             )
     subprocess.run(["iconutil", "-c", "icns", str(iconset), "-o", str(HERE / "icon.icns")], check=True)
     shutil.rmtree(iconset)
-    print("wrote", png, "and", HERE / "icon.icns")
+    print("wrote", png, HERE / "icon.ico", "and", HERE / "icon.icns")
 
 
 if __name__ == "__main__":

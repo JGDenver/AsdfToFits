@@ -1,4 +1,4 @@
-"""ASDF to FITS: a small Mac app that converts Roman .asdf files to .fits.
+"""ASDF to FITS: a small desktop app that converts Roman .asdf files to .fits.
 
 The conversion is the one from the guide:
 
@@ -9,6 +9,9 @@ The conversion is the one from the guide:
 Run with no arguments for the window, or headless:
 
     asdf_to_fits.py --convert input.asdf output.fits [--overwrite]
+
+--smoke-gui opens the window and closes it again straight away; build checks use it
+to confirm that a packaged app can start.
 """
 
 from __future__ import annotations
@@ -18,6 +21,7 @@ import traceback
 from pathlib import Path
 
 APP_NAME = "ASDF to FITS"
+IS_MAC = sys.platform == "darwin"
 
 # Shown as clickable links at the bottom of the window; they open in the default browser.
 LINKS = [
@@ -121,8 +125,9 @@ def run_headless(argv: list[str]) -> int:
     return 0
 
 
-def run_gui() -> int:
-    from PySide6.QtCore import QObject, QSettings, Qt, QThread, Signal
+def run_gui(smoke: bool = False) -> int:
+    from PySide6.QtCore import QObject, QSettings, Qt, QThread, QTimer, Signal
+    from PySide6.QtGui import QIcon
     from PySide6.QtWidgets import (
         QApplication,
         QCheckBox,
@@ -261,6 +266,7 @@ def run_gui() -> int:
             # The macOS file browser runs in a separate system service, which froze the app
             # once when Finder and iCloud were stuck. Unticking this uses the app's own
             # built-in chooser instead. The choice is remembered between launches.
+            # Windows and Linux always use the system file browser, so the box is hidden there.
             self.settings = QSettings("local", "AsdfToFits")
             self.native_box = QCheckBox("Use the macOS file browser (untick if Add Files freezes)")
             self.native_box.setChecked(self.settings.value("native_dialogs", True, type=bool))
@@ -268,6 +274,8 @@ def run_gui() -> int:
                 lambda on: (self.settings.setValue("native_dialogs", on), self.settings.sync())
             )
             layout.addWidget(self.native_box)
+            if not IS_MAC:
+                self.native_box.hide()
 
             row = QHBoxLayout()
             self.progress = QProgressBar()
@@ -322,7 +330,7 @@ def run_gui() -> int:
             self.refresh()
 
         def dialog_options(self):
-            if self.native_box.isChecked():
+            if not IS_MAC or self.native_box.isChecked():
                 return QFileDialog.Option(0)
             return QFileDialog.Option.DontUseNativeDialog
 
@@ -437,9 +445,15 @@ def run_gui() -> int:
 
     app = QApplication(sys.argv)
     app.setApplicationName(APP_NAME)
+    # Title-bar and taskbar icon. On macOS the icon comes from the app bundle instead.
+    icon = Path(__file__).resolve().parent / "icon.png"
+    if not IS_MAC and icon.exists():
+        app.setWindowIcon(QIcon(str(icon)))
     window = Window()
     window.add_paths([Path(a) for a in sys.argv[1:] if not a.startswith("-")])
     window.show()
+    if smoke:
+        QTimer.singleShot(500, app.quit)
     return app.exec()
 
 
@@ -450,7 +464,7 @@ def main() -> int:
         except Exception:
             traceback.print_exc()
             return 1
-    return run_gui()
+    return run_gui(smoke="--smoke-gui" in sys.argv)
 
 
 if __name__ == "__main__":

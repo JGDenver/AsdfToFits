@@ -1,29 +1,7 @@
-altgraph==0.17.5
+# What the app and its build need, on any system. pip brings in the rest.
+# requirements-macos-lock.txt is the full pip freeze of the macOS arm64 build environment.
+roman-datamodels==1.2.0
 asdf==6.0.0
-asdf-astropy==0.12.0
-asdf_coordinates_schemas==0.5.1
-asdf_standard==1.5.0
-asdf_transform_schemas==0.6.0
-asdf_wcs_schemas==0.5.0
 astropy==8.0.3
-astropy-iers-data==0.2026.12.21.0.35.56
-attrs==26.1.0
-gwcs==1.0.4
-jmespath==1.1.0
-lz4==4.4.5
-macholib==1.16.4
-numpy==2.5.5
-packaging==26.4
-pyarrow==27.0.0
-pyerfa==2.0.1.5
+PySide6-Essentials==6.12.1
 pyinstaller==6.22.3
-pyinstaller-hooks-contrib==2026.11
-PySide6_Essentials==6.12.1
-PyYAML==6.0.5
-rad==1.2.1
-roman_datamodels==1.2.0
-scipy==1.18.1
-semantic-version==2.10.0
-setuptools==84.2.1
-shiboken6==6.12.1
-typing_extensions==4.16.0
