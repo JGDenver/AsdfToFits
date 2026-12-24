@@ -174,8 +174,9 @@ If you need these, keep the `.asdf` file and read it with
   every build.
 - Every build is checked automatically: it must convert the samples correctly, write the
   expected coordinates and header, refuse to overwrite, and open its window.
-- The window has been used by hand on an Apple Silicon Mac only. Drag and drop, the file
-  browser and the links have not yet been tried by hand on Windows, Linux or Intel Macs.
+- The window, including drag and drop, has been used by hand on an Apple Silicon Mac, on
+  Windows 11, and on Linux on ARM (Ubuntu 26.04). The Intel Mac and Linux x64 builds have
+  not yet been tried by hand.
 
 Please report problems in the repository's Issues, with the log line for the file.
 
