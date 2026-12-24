@@ -30,19 +30,18 @@ coordinates (WCS), and no error or data-quality arrays. See
 
 ## Getting the app
 
-There are no published releases yet. Until there are, either:
+Download the file for your system from the repository's **Releases** page, or run or
+build it from source (see [Running from source](#running-from-source)).
 
-- **Download a build from GitHub Actions** (needs access to this repository): open the
-  *Actions* tab, choose *Build*, press *Run workflow*, and when it finishes download the
-  file for your system. Downloads are kept for five days.
-- **Run or build it from source:** see [Running from source](#running-from-source).
+The file names include the version, shown here as `X.Y.Z`. The app shows its version in
+the window title.
 
 | System | Download | How to start it |
 |---|---|---|
-| Mac with Apple Silicon | `ASDF-to-FITS-macOS-arm64` | Unzip, move *ASDF to FITS* to Applications, open it |
-| Mac with Intel | `ASDF-to-FITS-macOS-Intel` | Same |
-| Windows, 64-bit | `ASDF-to-FITS-Windows-x64` | Unzip, open the *ASDF to FITS* folder, run `ASDF to FITS.exe` |
-| Linux, 64-bit | `ASDF-to-FITS-Linux-x64` | Unpack, run `ASDF to FITS` inside the *ASDF to FITS* folder |
+| Mac with Apple Silicon | `ASDF-to-FITS-X.Y.Z-macOS-arm64.zip` | Unzip, move *ASDF to FITS* to Applications, open it |
+| Mac with Intel | `ASDF-to-FITS-X.Y.Z-macOS-Intel.zip` | Same |
+| Windows, 64-bit | `ASDF-to-FITS-X.Y.Z-Windows-x64.zip` | Unzip, open the *ASDF to FITS* folder, run `ASDF to FITS.exe` |
+| Linux, 64-bit | `ASDF-to-FITS-X.Y.Z-Linux-x64.tar.gz` | Unpack, run `ASDF to FITS` inside the *ASDF to FITS* folder |
 
 On Windows and Linux, keep the `_internal` folder next to the program. The program does
 not run without it.
@@ -166,6 +165,20 @@ On a Mac, `./build.sh` builds and then installs the app into `/Applications`.
 | `make_icon.py` | Draws the icon |
 | `samples/` | Small synthetic test files, not telescope data |
 | `.github/workflows/build.yml` | Builds and checks all four versions on GitHub |
+
+## Versions and releases
+
+Versions follow [Semantic Versioning](https://semver.org): `MAJOR.MINOR.PATCH`. While the
+major number is 0 the app is still in early development. Changes are listed in
+[CHANGELOG.md](CHANGELOG.md).
+
+To make a release:
+
+1. Set `__version__` in `asdf_to_fits.py` and add a section to `CHANGELOG.md`.
+2. Commit, then tag that commit `v` plus the version and push the tag:
+   `git tag v0.2.0 && git push origin main v0.2.0`
+3. GitHub builds and checks all four apps and publishes them on the Releases page. The
+   build stops if the tag and `__version__` disagree.
 
 ## Licence
 

@@ -9,6 +9,7 @@ The conversion is the one from the guide:
 Run with no arguments for the window, or headless:
 
     asdf_to_fits.py --convert input.asdf output.fits [--overwrite]
+    asdf_to_fits.py --version
 
 --smoke-gui opens the window and closes it again straight away; build checks use it
 to confirm that a packaged app can start.
@@ -21,6 +22,9 @@ import traceback
 from pathlib import Path
 
 APP_NAME = "ASDF to FITS"
+# Semantic versioning (MAJOR.MINOR.PATCH). This line is the single place the version is
+# set: build.py reads it for the packaged apps, and a release is tagged v<version>.
+__version__ = "0.1.0"
 IS_MAC = sys.platform == "darwin"
 
 # Shown as clickable links at the bottom of the window; they open in the default browser.
@@ -210,7 +214,7 @@ def run_gui(smoke: bool = False) -> int:
     class Window(QWidget):
         def __init__(self):
             super().__init__()
-            self.setWindowTitle(APP_NAME)
+            self.setWindowTitle(f"{APP_NAME} {__version__}")
             self.resize(640, 560)
             self.files: list[Path] = []
             self.last_dir = str(Path.home())
@@ -429,6 +433,7 @@ def run_gui(smoke: bool = False) -> int:
 
     app = QApplication(sys.argv)
     app.setApplicationName(APP_NAME)
+    app.setApplicationVersion(__version__)
     # Title-bar and taskbar icon. On macOS the icon comes from the app bundle instead.
     icon = Path(__file__).resolve().parent / "icon.png"
     if not IS_MAC and icon.exists():
@@ -442,6 +447,9 @@ def run_gui(smoke: bool = False) -> int:
 
 
 def main() -> int:
+    if "--version" in sys.argv[1:]:
+        print(f"{APP_NAME} {__version__}")
+        return 0
     if len(sys.argv) > 1 and sys.argv[1] == "--convert":
         try:
             return run_headless(sys.argv[1:])

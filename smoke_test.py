@@ -74,6 +74,25 @@ def main() -> int:
             return 1
     print("ok   licence texts are in the build")
 
+    version = subprocess.run(
+        [sys.executable, str(HERE / "build.py"), "--print-version"],
+        capture_output=True, text=True, check=True,
+    ).stdout.strip()
+    if sys.platform == "darwin":
+        import plistlib
+
+        with (exe.parent.parent / "Info.plist").open("rb") as f:
+            stamped = plistlib.load(f).get("CFBundleShortVersionString")
+        if stamped != version:
+            print(f"FAIL the app says version {stamped}, the source says {version}")
+            return 1
+    if sys.platform != "win32":  # the Windows program has no console to print to
+        said = subprocess.run([str(exe), "--version"], capture_output=True, text=True, timeout=300)
+        if said.stdout.strip() != f"{APP_NAME} {version}":
+            print(f"FAIL --version printed {said.stdout.strip()!r}")
+            return 1
+    print(f"ok   version {version}")
+
     env = dict(os.environ, QT_QPA_PLATFORM="offscreen")
     gui = subprocess.run([str(exe), "--smoke-gui"], env=env, timeout=300)
     if gui.returncode != 0:

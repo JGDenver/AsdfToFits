@@ -1,11 +1,16 @@
 name: Build
 
 # Builds and checks the app on macOS (Apple Silicon and Intel), Windows and Linux.
-# Runs when code changes are pushed. To get downloadable builds, run it by hand
-# (Actions tab > Build > Run workflow): only manual runs upload the apps.
+#
+# - Pushing code changes to main: builds and checks only.
+# - Running it by hand (Actions tab > Build > Run workflow): also uploads the apps
+#   as downloads on the run's page, kept for five days.
+# - Pushing a version tag such as v0.1.0: also publishes the apps as a GitHub Release.
+#   The tag must match __version__ in asdf_to_fits.py.
 on:
   push:
     branches: [main]
+    tags: ["v*"]
     paths:
       - "**.py"
       - "requirements.txt"
@@ -31,12 +36,23 @@ jobs:
           - os: ubuntu-22.04
             label: Linux-x64
     runs-on: ${{ matrix.os }}
+    env:
+      PUBLISH: ${{ github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v') }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
+      - name: Read the version
+        shell: bash
+        run: |
+          VERSION=$(python build.py --print-version)
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          if [[ "$GITHUB_REF" == refs/tags/v* && "$GITHUB_REF_NAME" != "v$VERSION" ]]; then
+            echo "Tag $GITHUB_REF_NAME does not match version $VERSION in asdf_to_fits.py"
+            exit 1
+          fi
       - name: Install Qt system libraries (Linux)
         if: runner.os == 'Linux'
         run: |
@@ -51,22 +67,42 @@ jobs:
       - name: Check the build
         run: python smoke_test.py
       - name: Package
-        if: github.event_name == 'workflow_dispatch'
+        if: env.PUBLISH == 'true'
         shell: bash
         run: |
+          NAME="ASDF-to-FITS-$VERSION-${{ matrix.label }}"
           cd dist
           if [ "$RUNNER_OS" = "macOS" ]; then
-            ditto -c -k --keepParent "ASDF to FITS.app" "../ASDF-to-FITS-${{ matrix.label }}.zip"
+            ditto -c -k --keepParent "ASDF to FITS.app" "../$NAME.zip"
           elif [ "$RUNNER_OS" = "Windows" ]; then
-            7z a -tzip "../ASDF-to-FITS-${{ matrix.label }}.zip" "ASDF to FITS"
+            7z a -tzip "../$NAME.zip" "ASDF to FITS"
           else
-            tar -czf "../ASDF-to-FITS-${{ matrix.label }}.tar.gz" "ASDF to FITS"
+            tar -czf "../$NAME.tar.gz" "ASDF to FITS"
           fi
       - name: Upload
-        if: github.event_name == 'workflow_dispatch'
-        uses: actions/upload-artifact@v4
+        if: env.PUBLISH == 'true'
+        uses: actions/upload-artifact@v7
         with:
-          name: ASDF-to-FITS-${{ matrix.label }}
-          path: ASDF-to-FITS-${{ matrix.label }}.*
+          name: ASDF-to-FITS-${{ env.VERSION }}-${{ matrix.label }}
+          path: ASDF-to-FITS-${{ env.VERSION }}-${{ matrix.label }}.*
           retention-days: 5
           compression-level: 0
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          merge-multiple: true
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" ASDF-to-FITS-* \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "ASDF to FITS ${GITHUB_REF_NAME#v}" \
+            --generate-notes

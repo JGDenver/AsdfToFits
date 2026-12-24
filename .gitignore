@@ -8,3 +8,4 @@ __pycache__/
 icon.iconset/
 .DS_Store
 THIRD_PARTY_LICENSES.txt
+version_info.txt
