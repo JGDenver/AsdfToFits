@@ -166,6 +166,33 @@ On a Mac, `./build.sh` builds and then installs the app into `/Applications`.
 | `samples/` | Small synthetic test files, not telescope data |
 | `.github/workflows/build.yml` | Builds and checks all four versions on GitHub |
 
+## Notes for developers and forks
+
+### Windows on ARM
+
+There is no native Windows-on-ARM build. ARM Windows 11 PCs can run the 64-bit Windows
+build through Windows' built-in x64 emulation, although that has not been tested.
+
+A native build is blocked by two dependencies. As of 2026-12-24, at the versions this
+project pins:
+
+| Library | Native Windows-ARM package on PyPI |
+|---|---|
+| `pyarrow` 27.0.0 | **No** |
+| `pyerfa` 2.0.1.5 | **No** |
+| numpy, scipy, astropy, PySide6, shiboken6, lz4, PyYAML, PyInstaller | Yes |
+
+`roman_datamodels` requires `pyarrow`, and `astropy` requires `pyerfa`, so neither can be
+left out. Without ready-made packages both would have to be compiled from source on
+Windows ARM, and compiling `pyarrow` there is a large job.
+
+If you want to try a native build:
+
+1. Check whether newer `pyarrow` and `pyerfa` releases publish `win_arm64` files on PyPI.
+   If they do, update the pins in `requirements.txt`.
+2. Add a Windows ARM runner to the matrix in `.github/workflows/build.yml`. `build.py` and
+   `smoke_test.py` need no changes.
+
 ## Versions and releases
 
 Versions follow [Semantic Versioning](https://semver.org): `MAJOR.MINOR.PATCH`. While the
