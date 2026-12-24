@@ -2,6 +2,11 @@
 
 Versions follow [Semantic Versioning](https://semver.org). Dates are year-month-day.
 
+## Unreleased
+
+- The app can be installed with pip or pipx (`pyproject.toml`), which avoids the macOS
+  and Windows security warnings shown for the downloaded apps.
+
 ## 0.1.0 (2026-12-24)
 
 First versioned release.

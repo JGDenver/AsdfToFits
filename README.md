@@ -46,6 +46,37 @@ the window title.
 On Windows and Linux, keep the `_internal` folder next to the program. The program does
 not run without it.
 
+### Or install it with pip
+
+If you already use Python (3.12 or later), you can install the app as a Python program
+instead of downloading it. Nothing is downloaded as an app, so macOS and Windows show no
+security warning.
+
+```
+pipx install git+https://github.com/JGDenver/AsdfToFits
+asdf-to-fits
+```
+
+Without [pipx](https://pipx.pypa.io), use a virtual environment:
+
+```
+python3 -m venv asdf-to-fits-env
+asdf-to-fits-env/bin/pip install git+https://github.com/JGDenver/AsdfToFits
+asdf-to-fits-env/bin/asdf-to-fits
+```
+
+On Windows the last two paths are `asdf-to-fits-env\Scripts\pip` and
+`asdf-to-fits-env\Scripts\asdf-to-fits`.
+
+Things to know about this route:
+
+- pip installs the newest versions of the libraries, which may be newer than the ones the
+  packaged apps were tested with.
+- The window has no custom icon, and on Windows a console window opens beside it.
+- On Linux the same system library may be needed: `sudo apt install libxcb-cursor0`.
+- The same command works without the window:
+  `asdf-to-fits --convert input.asdf output.fits`
+
 ## Using it
 
 1. Add `.asdf` files (button, folder or drag and drop).
@@ -86,6 +117,8 @@ If you need any of these, keep the `.asdf` file and read it with
   This is needed once. On macOS 15 and later, right-clicking and choosing *Open* no longer
   gets past this warning. If you are comfortable with Terminal, this does the same thing:
   `xattr -dr com.apple.quarantine "/Applications/ASDF to FITS.app"`
+
+  To avoid the warning altogether, [install with pip](#or-install-it-with-pip).
 - **Windows shows "Windows protected your PC".** Same cause. Choose *More info*, then
   *Run anyway*. Some antivirus programs also flag apps packaged this way.
 - **Linux: nothing happens, or an error mentions the `xcb` platform plugin.** Qt needs a
@@ -166,6 +199,7 @@ On a Mac, `./build.sh` builds and then installs the app into `/Applications`.
 |---|---|
 | `asdf_to_fits.py` | The whole app |
 | `build.py` | Builds the app on any system |
+| `pyproject.toml` | Lets pip install the app |
 | `build.sh` | macOS: build, install into `/Applications`, sign locally |
 | `smoke_test.py` | Checks a finished build |
 | `make_notices.py` | Collects third-party licence texts into each build |

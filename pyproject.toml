@@ -1,0 +1,39 @@
+# Lets the app be installed with pip or pipx, as an alternative to the packaged apps:
+#     pipx install git+https://github.com/JGDenver/AsdfToFits
+# The packaged apps are built separately, by build.py.
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "asdf-to-fits"
+dynamic = ["version"]
+description = "Desktop app that converts Roman Space Telescope .asdf files to .fits"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+keywords = ["astronomy", "Roman Space Telescope", "ASDF", "FITS"]
+# The lower limits are the versions the app has been tested with.
+dependencies = [
+    "roman-datamodels>=1.2.0",
+    "asdf>=6.0.0",
+    "astropy>=8.0.3",
+    "numpy",
+    "PySide6-Essentials>=6.12.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/JGDenver/AsdfToFits"
+Issues = "https://github.com/JGDenver/AsdfToFits/issues"
+Changelog = "https://github.com/JGDenver/AsdfToFits/blob/main/CHANGELOG.md"
+
+[project.scripts]
+asdf-to-fits = "asdf_to_fits:main"
+
+[tool.setuptools]
+py-modules = ["asdf_to_fits"]
+
+[tool.setuptools.dynamic]
+version = { attr = "asdf_to_fits.__version__" }
