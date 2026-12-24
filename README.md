@@ -41,7 +41,11 @@ the window title.
 | Mac with Apple Silicon | `ASDF-to-FITS-X.Y.Z-macOS-arm64.zip` | Unzip, move *ASDF to FITS* to Applications, open it |
 | Mac with Intel | `ASDF-to-FITS-X.Y.Z-macOS-Intel.zip` | Same |
 | Windows, 64-bit | `ASDF-to-FITS-X.Y.Z-Windows-x64.zip` | Unzip, open the *ASDF to FITS* folder, run `ASDF to FITS.exe` |
-| Linux, 64-bit | `ASDF-to-FITS-X.Y.Z-Linux-x64.tar.gz` | Unpack, run `ASDF to FITS` inside the *ASDF to FITS* folder |
+| Linux, Intel or AMD | `ASDF-to-FITS-X.Y.Z-Linux-x64.tar.gz` | Unpack, run `ASDF to FITS` inside the *ASDF to FITS* folder |
+| Linux, ARM | `ASDF-to-FITS-X.Y.Z-Linux-arm64.tar.gz` | Same |
+
+On Linux, `uname -m` tells you which one you need: `x86_64` is Intel or AMD, `aarch64` is
+ARM (including Linux virtual machines on Apple Silicon Macs).
 
 On Windows and Linux, keep the `_internal` folder next to the program. The program does
 not run without it.
@@ -122,8 +126,9 @@ If you need any of these, keep the `.asdf` file and read it with
 - **Windows shows "Windows protected your PC".** Same cause. Choose *More info*, then
   *Run anyway*. Some antivirus programs also flag apps packaged this way.
 - **Linux: nothing happens, or an error mentions the `xcb` platform plugin.** Qt needs a
-  few system libraries. On Debian or Ubuntu: `sudo apt install libxcb-cursor0`. The Linux
-  build is made on Ubuntu 22.04 and will not start on much older distributions.
+  few system libraries. On Debian or Ubuntu: `sudo apt install libxcb-cursor0`. The Intel/AMD
+  build is made on Ubuntu 22.04 and will not start on much older distributions. The ARM
+  build needs a newer system: Ubuntu 24.04, Debian 13, Fedora 40 or later (glibc 2.39).
 - **Wrong Mac build.** The Intel build runs on Apple Silicon only through Rosetta, and the
   Apple Silicon build does not run on Intel Macs at all.
 - **The app is large** (about 300 MB) because it carries Python and the scientific
@@ -205,7 +210,7 @@ On a Mac, `./build.sh` builds and then installs the app into `/Applications`.
 | `make_notices.py` | Collects third-party licence texts into each build |
 | `make_icon.py` | Draws the icon |
 | `samples/` | Small synthetic test files, not telescope data |
-| `.github/workflows/build.yml` | Builds and checks all four versions on GitHub |
+| `.github/workflows/build.yml` | Builds and checks every version on GitHub |
 
 ## Notes for developers and forks
 

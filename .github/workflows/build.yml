@@ -1,6 +1,7 @@
 name: Build
 
-# Builds and checks the app on macOS (Apple Silicon and Intel), Windows and Linux.
+# Builds and checks the app on macOS (Apple Silicon and Intel), Windows, and Linux
+# (x64 and ARM).
 #
 # - Pushing code changes to main: builds and checks only.
 # - Running it by hand (Actions tab > Build > Run workflow): also uploads the apps
@@ -35,6 +36,9 @@ jobs:
             label: Windows-x64
           - os: ubuntu-22.04
             label: Linux-x64
+          # Qt's Linux ARM packages need glibc 2.39, so this one is built on Ubuntu 24.04.
+          - os: ubuntu-24.04-arm
+            label: Linux-arm64
     runs-on: ${{ matrix.os }}
     env:
       PUBLISH: ${{ github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v') }}

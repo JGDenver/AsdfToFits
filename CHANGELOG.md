@@ -4,6 +4,8 @@ Versions follow [Semantic Versioning](https://semver.org). Dates are year-month-
 
 ## Unreleased
 
+- New build for Linux on ARM (`Linux-arm64`), for example Linux virtual machines on
+  Apple Silicon Macs.
 - The app can be installed with pip or pipx (`pyproject.toml`), which avoids the macOS
   and Windows security warnings shown for the downloaded apps.
 
